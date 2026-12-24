@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffafa">
-<title>经期一记 · 界面预览</title>
+<title>经期一记</title>
 <style>
 :root{--ink:#432e36;--muted:#78636a;--rose:#a83f62;--pink:#f9dce2;--paper:#fffafa;--soft:#f9eef0;--line:#efe5e6;--blue:#e5e7fb;--iris:#716aa5;--pad:clamp(18px,5vw,28px);font:15px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6edef}
 [hidden]{display:none!important}*{box-sizing:border-box}body,h1,h2,p{margin:0}body{display:grid;place-items:center;min-height:100dvh}button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;transition:transform .14s,background-color .18s;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}svg{vertical-align:middle;flex-shrink:0}.app{width:min(100vw,580px);height:100dvh;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden}
@@ -13,7 +13,7 @@ header,.row,nav,.between,.center,.primary,.item,.legend,.tabs,.metric{display:fl
 header,.between{justify-content:space-between}header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 18px}h1{font-size:29px;line-height:1.3;letter-spacing:.015em}h2{font-size:19px}small,.sub{font-size:13px;color:var(--muted)}.sub{margin-top:4px}header .icon{background:white;box-shadow:0 2px 12px #592b4210}.icon,.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}.badge{background:var(--soft);color:var(--rose);width:38px;height:38px}.row{gap:10px}.center,.primary{justify-content:center;gap:8px}
 main{flex:1;overflow:auto;scrollbar-width:none;padding:0 var(--pad) 20px;overscroll-behavior:contain}.enter{animation:appear .23s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}}
 .hero{isolation:isolate;position:relative;border-radius:32px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#ffe4e4,#fff0df 75%);height:clamp(260px,43dvh,388px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(90px,14dvh,142px);color:#742e45}
-.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:inherit;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count:has(strong){font-size:clamp(17px,5.3cqw,23px);font-weight:600;color:#812c4d;line-height:1.25;letter-spacing:.015em}
+.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:inherit;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count:has(strong){font-size:clamp(17px,5.3cqw,23px);font-weight:600;color:#812c4d;line-height:1.25;letter-spacing:.015em}
 .count strong{font-weight:700;font-size:1.38em;color:#a4355a;line-height:1}
 .calendar-top{position:sticky;top:0;z-index:2;background:var(--paper);padding:2px 0 12px;display:flow-root}
 .calendar-top .tabs{margin-top:0}
@@ -30,6 +30,7 @@ dialog{border:0;border-radius:28px 28px 0 0;padding:12px var(--pad) max(22px,env
 </style>
 <link rel="stylesheet" href="motion.css">
 <script src="dates.js"></script>
+<script src="storage.js"></script>
 </head>
 <body>
 <div class="app"><header></header><main></main><nav aria-label="主导航"></nav><div role="status" class="toast"></div></div>
@@ -75,12 +76,11 @@ for(const [x,y,a,k] of [[45,55,-60,1],[335,73,36,.85],[304,178,44,.68],[91,181,-
 return s+'<rect width="100%" height="100%" opacity=".085" filter="url(#paper)"/></svg>'+bunny+
 ['left','right'].map((side,i)=>'<svg aria-hidden="true" class="garden '+side+'" viewBox="'+(i?220:0)+' 200 180 160">'+(i?right:left)+'</svg>').join('')
 }
-const art=landscape(),day=86400000,iso=d=>new Date(d).toISOString().slice(0,10),date=d=>new Date(d).getUTCDate(),month=d=>new Date(d).getUTCMonth()+1,year=d=>new Date(d).getUTCFullYear(),md=d=>month(d)+'月'+date(d)+'日',now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),first=d=>Date.UTC(year(d),month(d)-1,1),shift=(d,n)=>Date.UTC(year(d),month(d)-1+n,Math.min(date(d),new Date(Date.UTC(year(d),month(d)+n,0)).getUTCDate()))
+const art=landscape(),day=86400000,iso=d=>new Date(d).toISOString().slice(0,10),date=d=>new Date(d).getUTCDate(),month=d=>new Date(d).getUTCMonth()+1,year=d=>new Date(d).getUTCFullYear(),md=d=>month(d)+'月'+date(d)+'日',first=d=>Date.UTC(year(d),month(d)-1,1),shift=(d,n)=>Date.UTC(year(d),month(d)-1+n,Math.min(date(d),new Date(Date.UTC(year(d),month(d)+n,0)).getUTCDate()))
 const kinds=['月经开始','待确认','最后出血日','经量','疼痛','用药','就诊','备注']
+const localDay=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())
+let now=new Date(),today=localDay(now)
 let tab=0,view=0,selected=today,cursor=first(today),months=6,entries=[],duration=7
-let t=today-day*3
-for(const gap of [27,28,25,27,29,26,28,27,30,25,27,24,29,28]){entries.push({d:t,kind:kinds[0],note:'',gap:false});t-=gap*day}
-entries.push({d:today-day*2,kind:'疼痛',note:'轻微',gap:false})
 const starts=()=>entries.filter(e=>e.kind===kinds[0]&&e.d<=today).sort((a,b)=>a.d-b.d)
 const gaps=a=>a.slice(1).flatMap((e,i)=>e.gap?[]:[(e.d-a[i].d)/day])
 const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length)
@@ -98,7 +98,7 @@ const btn=(act,content,cls='',label='')=>'<button type="button" data-act="'+act+
 const ib=(a,i,l)=>btn(a,icon(i),'icon',l),cta=(a,label,i)=>btn(a,icon(i)+label,'primary'),row=(a,i,label,detail='')=>btn(a,'<span class="badge">'+icon(i,20)+'</span><span>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+icon('right',17),'item')
 function home(){
 const a=starts(),g=gaps(a).slice(-12),d=forecast()[0],end=d+(duration-1)*day,n=(d-today)/day
-return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距离下次月经还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')+'<p class="preview-note">示例数据 · 刷新后重置</p>'
+return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距离下次月经还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')
 }
 function calendar(){
 const periods=starts(),pred=forecast(),legend='<div class="legend">'+['经期首日','经期','预计首日','预计经期'].map((s,i)=>'<span><i class="'+['actual start','actual','expected first','expected'][i]+'"></i>'+s+'</span>').join('')+'</div>'
@@ -142,7 +142,7 @@ let trigger, activeTab=-1
 const scrollPositions=[0,0,0]
 function focusAction(action){
   const target=action && document.querySelector('[data-act="'+CSS.escape(action)+'"]')
-  ;(target||$('nav .active')).focus({preventScroll:true})
+  ;(target||$('nav .active')||$('main button'))?.focus({preventScroll:true})
 }
 function show(effect='',direction=0){
   const focus=document.activeElement?.dataset.act
@@ -189,7 +189,10 @@ function fitKeyboard(){
 window.visualViewport?.addEventListener('resize',fitKeyboard)
 fitKeyboard()
 function settings(){
-sheet('设置与数据','<div class="panel">'+row('import','open','导入 TXT')+row('paste','edit','手动输入')+row('export','save','导出 TXT')+'</div><div class="panel">'+row('ics','bell','来潮提醒')+row('duration','calendar','默认经期天数',duration+' 天')+'</div><div class="panel">'+row('backup','save','导出备份')+row('restore','cycle','恢复备份')+row('clear','trash','清除本机记录')+'</div><p class="sub">界面预览 · 使用示例记录，刷新页面即可重置。</p>')
+sheet('设置与数据','<div class="panel">'+row('import','open','导入 TXT')+row('paste','edit','手动输入')+row('export','save','导出 TXT')+'</div><div class="panel">'+row('ics','bell','来潮提醒')+
+  (device&&calendarTarget?row('manage','settings','管理来潮提醒'):'')+
+  (device?row('notify','bell',(notifyEnabled?'关闭':'开启')+'提前两天的应用通知'):'')+
+  (activeKey?row('lock','file','锁定记录本'):'')+row('duration','calendar','默认经期天数',duration+' 天')+'</div><div class="panel">'+row('backup','save','导出备份')+row('restore','cycle','恢复备份')+row('clear','trash','清除本机记录')+'</div>')
 }
 function edit(i,d){
 const e=entries[i]||{d,kind:kinds[0],note:'',gap:false}
@@ -203,12 +206,14 @@ const data=new FormData(f),d=Date.parse(data.get('date')),kind=k.value
 if(d>today&&kind!=='待确认')return $('[role=alert]').textContent='未来日期请保存为「待确认」'
 if(entries.some((v,j)=>j!==i&&v.d===d&&v.kind===kind))return $('[role=alert]').textContent='当天已有同类记录，请在日历中编辑'
 entries[i<0?entries.length:i]={d,kind,note:data.get('note').trim(),gap:kind===kinds[0]&&data.has('gap')}
-selected=d;cursor=first(d);finish('已更新示例记录')
+selected=d;cursor=first(d);persist('已更新记录')
 }
 }
 let timer
-function finish(s){modal.close();show('refreshed');clearTimeout(timer);$('.toast').textContent=s;timer=setTimeout(()=>$('.toast').textContent='',2200)}
+function finish(s){modal.close();show('refreshed');toast(s)}
+function toast(s){clearTimeout(timer);$('.toast').textContent=s;timer=setTimeout(()=>$('.toast').textContent='',2200)}
 function download(name,data){
+if(device){device.save(name,data);return}
 let a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('ics')?'text/calendar':'text/plain;charset=utf-8'}))
 a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -225,10 +230,16 @@ function paste(text='',message=''){
     '<label>历史记录<textarea rows="6" placeholder="2025-11-01，2025/12/02&#10;2026年&#10;1.3、2月5日&#10;20260306">'+esc(text)+'</textarea></label>'+
     '<p class="danger warnings" role="alert">'+esc(message)+'</p>'+btn('parse','预览导入','primary'))
 }
-function importRows(text,restore=false){
+function importRows(text,restore=false,credentials=null){
+  if(restore){
+    try{
+      const backup=JSON.parse(text)
+      if(backup.version===1){passwordPrompt(backup,true);return}
+    }catch{}
+  }
   let parsed
   try {parsed=parseHistory(text,today,kinds,restore)}
-  catch {sheet('无法恢复','<p class="copy">请使用预览版导出的有效备份。</p>'+btn('restore','重新选择备份','primary'));return}
+  catch {sheet('无法恢复','<p class="copy">请使用本应用导出的有效备份。</p>'+btn('restore','重新选择备份','primary'));return}
   if(!restore && !parsed.rows.length){
     paste(text,['没有识别到有效日期，请检查后重试。',...parsed.warnings].join('\n'))
     return
@@ -246,7 +257,7 @@ function importRows(text,restore=false){
     (e.note?'<small>'+esc(e.note)+'</small>':'')+'</li>').join('')
   const days=Array.from({length:maxDuration},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===importDays?'selected':'')+'>'+(i+1)+' 天</option>').join('')
   sheet(restore?'恢复备份':'导入预览 · 新增 '+count+' 条',
-    (restore?'<p>将用 '+count+' 条记录替换当前全部示例记录。</p>':
+    (restore?'<p>将用 '+count+' 条记录替换当前全部记录。</p>':
       '<p>跳过重复 '+(parsed.rows.length-count)+' 条　待确认 '+pending+' 条</p>'+
       '<label class="import-options">无结束日时的经期天数<select id="days">'+days+'</select></label>')+
     (parsed.warnings.length?'<div class="warnings">'+esc(parsed.warnings.join('\n'))+'</div>':'')+
@@ -258,15 +269,15 @@ function importRows(text,restore=false){
     if(restore)entries=added
     else {entries=entries.concat(added);duration=importDays}
     draft=''
-    finish((restore?'已恢复 ':'已导入 ')+count+' 条示例记录')
+    persist((restore?'已恢复 ':'已导入 ')+count+' 条记录',restore?credentials:activeKey)
   }
 }
 document.addEventListener('click',e=>{
 const el=e.target.closest('[data-act]')
-if(!el)return
+if(!el||saving)return
 if(!modal.open)el.focus({preventScroll:true})
 const [act,arg]=el.dataset.act.split(':'),v=Number(arg)
-const rows=()=>entries.map(e=>({date:iso(e.d),kind:e.kind,note:e.note,gap:e.gap}))
+const rows=serialized
 switch(act){
 case 'tab':if(tab!==v){tab=v;show('enter',Math.sign(v-activeTab))}break
 case 'view':if(view!==v){const dir=Math.sign(v-view);view=v;show('enter',dir)}break
@@ -282,6 +293,19 @@ case 'prev':case 'next':cursor=shift(cursor,(act==='next'?1:-1)*(view?12:1));sel
 case 'choose':
 sheet('选择月份','<label>年月<input type="month" value="'+iso(cursor).slice(0,7)+'"></label>'+btn('chooseOk','确定','primary'));break
 case 'chooseOk':if($('input').value){selected=cursor=Date.parse($('input').value+'-01');modal.close();show()}break
+case 'reload':case 'lock':location.reload();break
+case 'unlock':passwordPrompt(JSON.parse(savedRaw),false);break
+case 'notify':modal.close();device.schedule(alarmDate(),!notifyEnabled,true);break
+case 'manage':reminderSettings();break
+case 'time':{
+  const input=modal.querySelector('input')
+  if(input.reportValidity()){
+    const [h,m]=input.value.split(':').map(Number)
+    modal.close();syncDates({...calendarTarget,minute:h*60+m},'refresh')
+  }
+  break
+}
+case 'stop':modal.close();device.sync(JSON.stringify(calendarTarget),'[]','off');break
 case 'settings':settings();break
 case 'close':modal.close();break
 case 'add':case 'addDate':edit(-1,act==='add'?today:selected);break
@@ -297,22 +321,25 @@ case 'delete':{
   }
   break
 }
-case 'remove':entries.splice(v,1);finish('已删除示例记录');break
+case 'remove':entries.splice(v,1);persist('已删除记录');break
 case 'months':if(months!==v){months=v;show('changed')}break
 case 'details':sheet(arg,'<div class="copy">'+(subset(arg).map(e=>iso(e.d)+'　'+esc(e.note)).join('\n')||'所选时段没有相关记录。')+'</div>');break
 case 'avg':{
 const g=gaps(starts()).slice(-12)
 sheet('平均周期','<p class="copy">周期是相邻两次月经首日之间的天数。最多使用最近 12 个有效间隔，已标记漏记的间隔不计入。\n\n'+(g.length<3?'至少记录 3 个有效周期间隔后显示平均周期。':'最近 '+g.length+' 个有效间隔（天）\n'+g.join('、')+'\n平均 '+avg(g)+' 天。')+'\n\n未来经期预测使用近期周期的中位数，可能与平均周期不同。</p>'+btn('close','知道了','primary'));break}
 case 'duration':sheet('默认经期天数','<label>无结束日记录时使用，范围 1–'+maxDuration+' 天<input type="number" min="1" max="'+maxDuration+'" step="1" required value="'+duration+'"></label>'+btn('applyDuration','保存','primary'));break
-case 'applyDuration':if($('input').reportValidity()){duration=Number($('input').value);finish('已更新默认经期天数')}break
-case 'clear':sheet('清除本机记录？','<p class="copy">仅清除本次预览的 '+entries.length+' 条记录。</p>'+btn('clearOk','清除预览记录','primary')+btn('settings','取消','text'));break
-case 'clearOk':entries=[];finish('已清除示例记录');break
+case 'applyDuration':if($('input').reportValidity()){duration=Number($('input').value);persist('已更新默认经期天数')}break
+case 'clear':sheet('清除本机记录？','<p class="copy">将清除本机的 '+entries.length+' 条记录。</p>'+btn('clearOk','确认清除','primary')+btn('settings','取消','text'));break
+case 'clearOk':entries=[];tab=0;view=0;selected=today;cursor=first(today);persist('已清除记录',null,true);break
 case 'pdf':summary();break
 case 'print':{
-const notes=$('#notes').checked,g=gaps(starts().filter(e=>e.d>shift(today,-months)))
+const notes=$('#notes').checked,periods=starts().filter(e=>e.d>shift(today,-months)),g=gaps(periods).sort((a,b)=>a-b)
+const stats=g.length?'　平均 '+avg(g)+' 天　范围 '+g[0]+'–'+g.at(-1)+' 天　中位数 '+((g[Math.floor((g.length-1)/2)]+g[Math.floor(g.length/2)])/2)+' 天':''
 const print=document.createElement('article')
-print.innerHTML='<h1>经期一记 · 就医摘要（预览）</h1><p>近 '+months+' 个月'+(g.length?'　平均周期 '+avg(g)+' 天':'')+'</p><hr>'+subset().sort((a,b)=>a.d-b.d).map(e=>'<p>'+iso(e.d)+'　'+e.kind+(notes?'　'+esc(e.note):'')+'</p>').join('')
-document.body.append(print);window.print();print.remove();break}
+print.innerHTML='<h1>经期一记 · 就医摘要</h1><p>近 '+months+' 个月　'+iso(shift(today,-months))+' 至 '+iso(today)+'</p><p>月经首日 '+periods.length+' 次　完整间隔 '+g.length+' 个'+stats+'</p><p>未填写的经量、疼痛及结束日均属未知。</p><hr>'+subset().sort((a,b)=>a.d-b.d).map(e=>'<p>'+iso(e.d)+'　'+e.kind+(notes?'　'+esc(e.note):'')+'</p>').join('')
+if(device){device.printReport(print.innerHTML);modal.close()}
+else {document.body.append(print);window.print();print.remove()}
+break}
 case 'paste':importDays=duration;paste();break
 case 'revise':paste(draft);break
 case 'parse':importRows(modal.querySelector('textarea').value,false);break
@@ -328,21 +355,34 @@ input.onchange=async()=>{
     sheet('读取失败','<p class="copy">请检查文件后重试。</p>'+btn(act,'重新选择文件','primary'))
   }
 };input.click();break}
-case 'export':download('示例记录.txt','经记记录 v1\n'+rows().map(r=>'@记录 '+JSON.stringify(r)).join('\n'));modal.close();break
-case 'backup':download('示例备份.jingji',JSON.stringify({version:2,entries:rows()}));modal.close();break
+case 'export':download('经期一记-历史记录.txt','经记记录 v1\n'+rows().map(r=>'@记录 '+JSON.stringify(r)).join('\n'));modal.close();break
+case 'backup':download('经期一记-备份.jingji',savedRaw||JSON.stringify({version:2,entries:rows()}));modal.close();break
 case 'ics':{
+if(device){if(!forecast().length&&!calendarTarget){modal.close();toast('暂无预计首日，请先补充记录')}else device.calendars();break}
 const dates=forecast().filter(d=>new Date(iso(d)+'T09:00:00')>new Date())
 if(!dates.length){finish('未来六个月暂无可添加的预计首日');break}
 const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jingji//Preview//ZH']
 for(let d of dates){
 let key=iso(d).replaceAll('-','')
-lines.push('BEGIN:VEVENT','UID:'+key+'T090000@jingji.local','DTSTAMP:'+new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z','DTSTART:'+key+'T090000','DTEND:'+key+'T091500','SUMMARY:预计来潮首日（示例）','CLASS:PRIVATE','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:预计来潮首日','TRIGGER:PT0M','END:VALARM','END:VEVENT')
+lines.push('BEGIN:VEVENT','UID:'+key+'T090000@jingji.local','DTSTAMP:'+new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z','DTSTART:'+key+'T090000','DTEND:'+key+'T091500','SUMMARY:预计来潮首日','CLASS:PRIVATE','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:预计来潮首日','TRIGGER:PT0M','END:VALARM','END:VEVENT')
 }
-download('示例来潮提醒.ics',lines.concat('END:VCALENDAR','').join('\r\n'));modal.close();break}
+download('来潮提醒.ics',lines.concat('END:VCALENDAR','').join('\r\n'));modal.close();break}
 }
 })
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientY<modal.getBoundingClientRect().top)modal.close()})
-show('enter')
+startJournal()
+function updateDay(){
+  const current=new Date(), next=localDay(current)
+  if(next===today||document.hidden||modal.open||saving||activeTab<0)return
+  if(selected===today){selected=next;cursor=first(next)}
+  now=current;today=next
+  activeTab=-1
+  show()
+  refreshReminders()
+}
+document.addEventListener('visibilitychange',updateDay)
+modal.addEventListener('close',updateDay)
+setInterval(updateDay,60000)
 </script>
 <style>article{display:none}@media print{.app,dialog,dialog::backdrop{display:none!important}article{display:block}body{display:block;background:white}article p{margin:10px 0}}</style>
 </body></html>

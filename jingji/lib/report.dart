@@ -8,7 +8,6 @@ Future<Uint8List> report(
   DateTime now,
   int months,
   bool notes,
-  bool isDemo,
 ) async {
   final font = pw.Font.ttf(await rootBundle.load('assets/NotoSansSC.ttf'));
   final doc = pw.Document(
@@ -31,7 +30,7 @@ Future<Uint8List> report(
       build: (_) => [
         pw.Header(level: 0, text: '经期一记  /  就医摘要'),
         pw.Text(
-          '${isDemo ? "示例数据  ·  " : ""}${iso(monthShift(now, -months))} 至 ${iso(now)}',
+          '${iso(monthShift(now, -months))} 至 ${iso(now)}',
         ),
         pw.SizedBox(height: 12),
         pw.Text(

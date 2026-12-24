@@ -161,7 +161,7 @@ void main() {
     await expectLater(Vault().open(s, 'wrong password'), throwsA(anything));
   });
   test('离线中文 PDF 可生成', () async {
-    final bytes = await report(demo(), now, 6, false, true);
+    final bytes = await report(demo(), now, 6, false);
     expect(String.fromCharCodes(bytes.take(4)), '%PDF');
   });
   testWidgets('月历和年历用星号标注有备注的日期', (tester) async {
@@ -212,7 +212,7 @@ void main() {
     expect(find.text('预测依据'), findsOneWidget);
     expect(find.text('未来六个月'), findsOneWidget);
   });
-  testWidgets('默认显示示例首页，可以切换回顾', (tester) async {
+  testWidgets('默认显示空记录首页，可以切换回顾', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const MaterialApp(home: Journal()));
     await tester.pumpAndSettle();
@@ -220,13 +220,13 @@ void main() {
     expect(find.text('平均周期'), findsOneWidget);
     await tester.tap(find.byTooltip('平均周期计算规则'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('四舍五入后为 27 天'), findsOneWidget);
+    expect(find.textContaining('当前有 0 个'), findsOneWidget);
     await tester.tap(find.text('知道了'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('回顾'));
     await tester.pumpAndSettle();
-    expect(find.text('26–32 天'), findsOneWidget);
-    expect(find.text('平均 28 天'), findsOneWidget);
+    expect(find.text('暂无数据'), findsOneWidget);
+    expect(find.text('0 个完整间隔'), findsOneWidget);
   });
 }

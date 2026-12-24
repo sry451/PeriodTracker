@@ -55,7 +55,6 @@ class Journal extends StatefulWidget {
 
 class _Journal extends State<Journal> {
   var entries = <Entry>[],
-      demoMode = false,
       locked = false,
       loading = true,
       busy = false;
@@ -63,10 +62,8 @@ class _Journal extends State<Journal> {
   final ScrollController timelineController = ScrollController();
   int tab = 0, months = 6, defaultDuration = 7;
   bool six = false, yearView = false;
-  DateTime selected = DateTime.utc(2026, 12, 25),
-      month = DateTime.utc(2026, 12);
-  DateTime get today =>
-      demoMode ? DateTime.utc(2026, 12, 10) : day(DateTime.now());
+  late DateTime selected, month;
+  DateTime get today => day(DateTime.now());
   List<Forecast> get forecasts =>
       forecast(entries, today, duration: defaultDuration);
   @override
@@ -174,7 +171,6 @@ class _Journal extends State<Journal> {
   }
 
   void setOwn(List<Entry> data) {
-    demoMode = false;
     locked = false;
     entries = data;
     selected = today;
@@ -208,12 +204,10 @@ class _Journal extends State<Journal> {
   }
 
   Future<void> persist(List<Entry> data) async {
-    if (!demoMode) await vault.save(data);
+    await vault.save(data);
     if (mounted) setState(() => entries = data);
-    if (!demoMode) {
-      await refreshCalendar(data);
-      await Reminder.refresh(data, today);
-    }
+    await refreshCalendar(data);
+    await Reminder.refresh(data, today);
   }
 
   Future<void> edit([Entry? old, DateTime? initial]) async {
@@ -308,7 +302,7 @@ class _Journal extends State<Journal> {
         selected = date;
         month = DateTime.utc(date.year, date.month);
       });
-      msg(demoMode ? '已更新示例，创建记录本可长期保存' : '记录已更新');
+      msg('记录已更新');
     });
   }
 
@@ -355,7 +349,7 @@ class _Journal extends State<Journal> {
                     DropdownButton<int>(
                       value: importDuration,
                       items: [
-                        for (var n = 1; n <= 30; n++)
+                        for (var n = 1; n <= 180; n++)
                           DropdownMenuItem(value: n, child: Text('$n 天')),
                       ],
                       onChanged: (v) => refresh(() => importDuration = v!),
@@ -540,9 +534,9 @@ class _Journal extends State<Journal> {
   }
 
   Future<void> settings() async {
-    final android = PeriodCalendar.supported && !demoMode;
+    final android = PeriodCalendar.supported;
     final synced = android && (await PeriodCalendar.target()) != null;
-    final hasReminder = Reminder.supported && !demoMode;
+    final hasReminder = Reminder.supported;
     final reminderOn = hasReminder && await Reminder.enabled();
     if (!mounted) return;
     final action = await showModalBottomSheet<String>(
@@ -553,22 +547,19 @@ class _Journal extends State<Journal> {
           shrinkWrap: true,
           children: [
             for (final a in [
-              if (demoMode) '创建我的记录本',
-              if (!demoMode) ...[
-                '导入 TXT',
-                '手动输入',
-                '导出 TXT',
-                if (vault.requiresPassword) '锁定记录本',
-              ],
-              if (android || (kIsWeb && !demoMode)) '来潮提醒',
+              '导入 TXT',
+              '手动输入',
+              '导出 TXT',
+              if (vault.requiresPassword) '锁定记录本',
+              if (android || kIsWeb) '来潮提醒',
               if (hasReminder)
                 android
                     ? (reminderOn ? '关闭提前两天的应用通知' : '开启提前两天的应用通知')
                     : (reminderOn ? '关闭来潮提醒' : '开启来潮提醒'),
               '默认经期天数',
-              if (!demoMode) '导出备份',
+              '导出备份',
               '恢复备份',
-              if (!demoMode) '清除本机记录',
+              '清除本机记录',
             ])
               ListTile(
                 title: Text(a),
@@ -586,10 +577,6 @@ class _Journal extends State<Journal> {
       ),
     );
     if (action == null) return;
-    if (action == '创建我的记录本') {
-      await access();
-      return;
-    }
     await protect(() async {
       switch (action) {
         case '管理来潮提醒':
@@ -624,7 +611,6 @@ class _Journal extends State<Journal> {
             await vault.erase();
             setState(() {
               vault = Vault();
-              demoMode = false;
               entries = [];
               tab = 0;
               selected = today;
@@ -638,12 +624,12 @@ class _Journal extends State<Journal> {
         case '默认经期天数':
           final input = await ask(
             '无结束日记录时的默认经期天数',
-            hint: '当前 $defaultDuration 天，输入 1–30',
+            hint: '当前 $defaultDuration 天，输入 1–180',
           );
           if (input == null) break;
           final n = int.tryParse(input.trim());
-          if (n == null || n < 1 || n > 30) {
-            msg('请输入 1–30 的整数');
+          if (n == null || n < 1 || n > 180) {
+            msg('请输入 1–180 的整数');
             break;
           }
           await (await SharedPreferences.getInstance()).setInt(
@@ -854,10 +840,6 @@ class _Journal extends State<Journal> {
         const SizedBox(height: 18),
         cta('记录月经', () => edit()),
         const SizedBox(height: 8),
-        if (demoMode)
-          Center(
-            child: TextButton(onPressed: access, child: const Text('创建我的记录本')),
-          ),
       ],
     );
   }
@@ -1390,7 +1372,7 @@ class _Journal extends State<Journal> {
     );
     if (ok == true)
       await protect(() async {
-        final bytes = await report(entries, today, months, notes, demoMode);
+        final bytes = await report(entries, today, months, notes);
         await saveFile(fileName: '经期一记-就医摘要-${iso(today)}.pdf', bytes: bytes);
       });
   }
