@@ -64,8 +64,12 @@ class _Journal extends State<Journal> {
   bool six = false, yearView = false;
   late DateTime selected, month;
   DateTime get today => day(DateTime.now());
-  List<Forecast> get forecasts =>
-      forecast(entries, today, duration: defaultDuration);
+  List<Forecast> get calendarForecasts => forecast(
+    entries,
+    today,
+    duration: defaultDuration,
+    until: DateTime.utc(today.year + 1, 12, 31),
+  );
   @override
   void initState() {
     super.initState();
@@ -691,7 +695,7 @@ class _Journal extends State<Journal> {
   Widget home() {
     final s = starts(entries, today),
         g = intervals(s),
-        f = forecasts.firstOrNull;
+        f = forecast(entries, today, duration: defaultDuration).firstOrNull;
     final g12 = g.skip(math.max(0, g.length - 12)).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -940,7 +944,7 @@ class _Journal extends State<Journal> {
   );
 
   Widget annualCalendar({bool future = false}) {
-    final forecastsForYear = forecasts;
+    final forecastsForYear = calendarForecasts;
     Widget monthCard(int index) {
       final firstDay = future
           ? DateTime.utc(today.year, today.month + index, 1)
@@ -1140,7 +1144,7 @@ class _Journal extends State<Journal> {
   }
 
   Widget calendar() {
-    final fs = forecasts,
+    final fs = calendarForecasts,
         first = DateTime.utc(month.year, month.month),
         start = first.subtract(Duration(days: first.weekday - 1)),
         days = DateTime.utc(month.year, month.month + 1, 0).day;

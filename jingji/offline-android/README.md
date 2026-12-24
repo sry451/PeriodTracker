@@ -14,6 +14,6 @@ node test/journal_storage.test.cjs
 ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" bash offline-android/build.sh
 ```
 
-产物位于 `build/offline/jingji-0.1.3.apk`。构建脚本校验签名、资源和压缩包，存在旧版 Flutter APK 时还会比对证书。使用更新的 Android System WebView。日历同步需用户授予日历权限，PDF 导出使用系统打印界面的“另存为 PDF”。
+产物位于 `build/offline/jingji-0.1.4.apk`。构建脚本校验签名、资源和压缩包，存在旧版 Flutter APK 时还会比对证书。使用更新的 Android System WebView。日历同步需用户授予日历权限，PDF 导出使用系统打印界面的“另存为 PDF”。
 
 记录只在本地保存。默认记录本使用原应用的明文 v2 格式，恢复带密码的 v1 记录本后保持加密。网页版按站点独立存储，不与手机自动互传。

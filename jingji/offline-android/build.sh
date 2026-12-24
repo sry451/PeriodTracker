@@ -30,7 +30,7 @@ java --enable-native-access=ALL-UNNAMED -cp "$klib/*" org.jetbrains.kotlin.cli.j
 jar cf "$work/app.jar" -C "$work/classes" .
 java -cp "$d8" com.android.tools.r8.D8 --release --min-api 24 --lib "$api" --output "$work/dex" "$work/app.jar" "$stdlib"
 (cd "$work/dex" && zip -q -X ../unsigned.apk classes*.dex)
-apk="$out/jingji-0.1.3.apk"
+apk="$out/jingji-0.1.4.apk"
 java -cp "$sig" Sign.java "$key" "$work/unsigned.apk" "$apk" ../build/app/outputs/flutter-apk/app-release.apk
 "$aapt" dump badging "$apk" > "$work/badging"
 head -n 14 "$work/badging"

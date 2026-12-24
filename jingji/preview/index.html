@@ -84,13 +84,13 @@ let tab=0,view=0,selected=today,cursor=first(today),months=6,entries=[],duration
 const starts=()=>entries.filter(e=>e.kind===kinds[0]&&e.d<=today).sort((a,b)=>a.d-b.d)
 const gaps=a=>a.slice(1).flatMap((e,i)=>e.gap?[]:[(e.d-a[i].d)/day])
 const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length)
-function forecast(){
+function forecast(until=shift(today,6)){
 let a=starts(),g=gaps(a.slice(Math.max(0,a.findLastIndex(e=>e.gap)))).slice(-12).sort((a,b)=>a-b)
 if(g.length<3)return []
 const last=a.at(-1).d,trim=g.length===12?1:0,step=avg([g[Math.floor((g.length-1)/2)],g[Math.floor(g.length/2)]])
 if(last+g.at(-1-trim)*day<today||step<1)return []
 let out=[]
-for(let d=last+g[trim]*day;d<=shift(today,6);d+=day*step)out.push(d)
+for(let d=last+g[trim]*day;d<=until;d+=day*step)out.push(d)
 return out
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -101,7 +101,7 @@ const a=starts(),g=gaps(a).slice(-12),d=forecast()[0],end=d+(duration-1)*day,n=(
 return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距离下次月经还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')
 }
 function calendar(){
-const periods=starts(),pred=forecast(),legend='<div class="legend">'+['经期首日','经期','预计首日','预计经期'].map((s,i)=>'<span><i class="'+['actual start','actual','expected first','expected'][i]+'"></i>'+s+'</span>').join('')+'</div>'
+const periods=starts(),pred=forecast(Date.UTC(year(today)+1,11,31)),legend='<div class="legend">'+['经期首日','经期','预计首日','预计经期'].map((s,i)=>'<span><i class="'+['actual start','actual','expected first','expected'][i]+'"></i>'+s+'</span>').join('')+'</div>'
 function grid(m,mini){
 const off=(new Date(m).getUTCDay()+6)%7,len=(shift(m,1)-m)/day
 let html='<div class="grid">'+Array.from('一二三四五六日',w=>'<span class="week">'+(mini?'':'周')+w+'</span>').join('')

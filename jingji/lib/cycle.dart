@@ -61,7 +61,12 @@ class Forecast {
   Forecast(this.center, this.low, this.high);
 }
 
-List<Forecast> forecast(List<Entry> es, DateTime now, {int duration = 7}) {
+List<Forecast> forecast(
+  List<Entry> es,
+  DateTime now, {
+  int duration = 7,
+  DateTime? until,
+}) {
   final s = starts(es, now), result = <Forecast>[];
   if (s.isEmpty) return result;
   final lastGap = s.lastIndexWhere((e) => e.gap);
@@ -70,7 +75,7 @@ List<Forecast> forecast(List<Entry> es, DateTime now, {int duration = 7}) {
   final recent = g.sublist(math.max(0, g.length - 12))..sort();
   final typical = median(recent).round(),
       anchor = s.last.date,
-      end = monthShift(now, 6);
+      end = until ?? monthShift(now, 6);
   if (typical < 1) return result;
   final lo = recent.length == 12 ? recent[1] : recent.first,
       hi = recent.length == 12 ? recent[10] : recent.last;

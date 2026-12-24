@@ -1,0 +1,26 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+const page = fs.readFileSync(__dirname + '/../preview/index.html', 'utf8')
+const functions = page.slice(page.indexOf('const art=landscape()'), page.indexOf('function review()'))
+const ctx = vm.createContext({landscape:()=>'', icon:()=>''})
+vm.runInContext(functions + `
+today=Date.UTC(2026,11,24)
+entries=[84,56,28,0].map(offset=>({d:today-offset*day,kind:kinds[0]}))
+cursor=Date.UTC(2027,0,1)
+view=1
+`,ctx)
+const run = source => vm.runInContext(source,ctx)
+const year = run('calendar()').split('class="panel"').slice(1)
+assert.equal(year.length,12)
+for(const [index,html] of year.entries()){
+  const starts = html.match(/class="dot expected first">\d+/g)
+  assert.ok(starts?.length,'Missing start in month '+(index+1))
+  assert.match(html,/class="dot expected">/)
+  const month = run('view=0;cursor=Date.UTC(2027,'+index+',1);calendar()')
+  for(const start of starts) assert.ok(month.includes(start+'<'))
+}
+assert.ok(run('forecast().at(-1)<=shift(today,6) && forecast().at(-1)>shift(today,5)'))
+assert.equal(run('view=2;calendar()').split('class="panel"').length-1,6)
+assert.doesNotMatch(run('entries=[];view=1;calendar()'),/class="dot expected/)
+console.log('All 12 months, monthly drill-down, six-month reminders and empty state passed')
