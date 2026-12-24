@@ -13,19 +13,21 @@ header,.row,nav,.between,.center,.primary,.item,.legend,.tabs,.metric{display:fl
 header,.between{justify-content:space-between}header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 18px}h1{font-size:29px;line-height:1.3;letter-spacing:.015em}h2{font-size:19px}small,.sub{font-size:13px;color:var(--muted)}.sub{margin-top:4px}header .icon{background:white;box-shadow:0 2px 12px #592b4210}.icon,.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}.badge{background:var(--soft);color:var(--rose);width:38px;height:38px}.row{gap:10px}.center,.primary{justify-content:center;gap:8px}
 main{flex:1;overflow:auto;scrollbar-width:none;padding:0 var(--pad) 20px;overscroll-behavior:contain}.enter{animation:appear .23s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}}
 .hero{isolation:isolate;position:relative;border-radius:32px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#ffe4e4,#fff0df 75%);height:clamp(260px,43dvh,388px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(90px,14dvh,142px);color:#742e45}
-.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:"Times New Roman",serif;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count strong{font-weight:700;font-size:17px}.empty{font-size:26px;font-weight:600;margin:14px 0}
+.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:inherit;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count strong{font-weight:700;font-size:17px}.empty{font-size:26px;font-weight:600;margin:14px 0}
 .metrics{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:clamp(16px,3dvh,32px) 0;padding:20px 0;background:white;border-radius:24px;box-shadow:0 5px 24px #692a4208}.metric{flex-direction:column;gap:5px}.metric+.metric{border-left:1px solid var(--line)}.metric b{font-size:22px;font-weight:600;line-height:1.2}.metric small{display:flex;align-items:center;gap:5px;font-size:14px}.metric svg{color:var(--rose)}.primary{width:100%;min-height:54px;background:#b34266;color:white;border-radius:28px;font-size:17px;font-weight:600;box-shadow:0 6px 14px #ac405d1c}.primary:hover{background:#a3385b}
 nav{flex:none;background:#fff;box-shadow:0 -3px 24px #692a4205;border-top:1px solid #f5ebee;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}nav button{flex:1;display:grid;justify-items:center;font-size:12px;gap:2px;color:var(--muted);font-weight:500}nav span{width:60px;height:33px;display:grid;place-items:center;border-radius:22px}nav .active{color:var(--rose);font-weight:650}nav .active span{background:#fae5ea}
 .tabs{border-radius:17px;background:var(--soft);padding:4px;margin:2px 0 16px}.tabs button{flex:1;height:39px;border-radius:14px;font-size:14px}.tabs .active{background:white;color:var(--rose);font-weight:600;box-shadow:0 2px 7px #5824370e}.panel{padding:16px;background:white;border-radius:22px;margin-bottom:16px;box-shadow:0 4px 18px #50223706}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;justify-items:center;row-gap:4px}.day{height:clamp(36px,5.4dvh,48px);width:100%;display:grid;place-items:center;position:relative}.dot{width:min(36px,100%);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}.actual{background:var(--pink);color:#82344c}.expected{background:var(--blue);color:#504882}.start{box-shadow:inset 0 0 0 1.6px var(--rose)}.first{box-shadow:inset 0 0 0 1.6px var(--iris)}.selected .dot{outline:2px solid var(--ink);outline-offset:2px}.today{color:var(--rose);font-weight:750;text-decoration:underline;text-underline-offset:3px}.other{color:#a38f97}.note:after{content:'';position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:#90485e}.week{font-size:12px;color:var(--muted);padding:10px 0 6px}.calendar{padding:8px 10px 15px}.legend{flex-wrap:wrap;gap:7px 12px;font-size:11px;color:#6f5c65;justify-content:center;margin-top:14px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:4px}.text{color:var(--rose);font-size:14px;font-weight:550;min-height:40px}.month{font-size:18px;font-weight:600}.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mini button{padding:10px 5px;align-self:start;margin:0}.mini .grid{font-size:11px;gap:1px}.mini .week{font-size:10px}.mini .day{height:auto}.mini .dot{max-width:22px}.mini .note:after{width:3px;height:3px;bottom:0}.mini b{font-size:14px}.item{width:100%;text-align:left;gap:12px;min-height:55px}.item+.item{border-top:1px solid var(--line)}.item span:nth-child(2){flex:1;overflow-wrap:anywhere}.item small{display:block}.item>svg:last-child{color:#9c838a}.danger{color:#ab3342}
 .summaries{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summaries button{text-align:left;display:grid;gap:4px;box-shadow:inset 0 0 0 1px var(--line)}.summaries .active{background:#fbe6e9;box-shadow:inset 0 0 0 1.5px #b94b6e;color:#842e4c}.summaries strong{font-size:21px}.chart{display:flex;align-items:end;gap:9px;overflow:auto;min-height:164px;padding:12px 0 6px;scrollbar-width:thin}.bar{min-width:41px;flex:1;display:grid;justify-items:center;gap:3px;font:13px/1.4 system-ui}.bar i{background:linear-gradient(#ce6786,#f2b9c9);border-radius:8px 8px 3px 3px;width:19px}.bar small{font-size:11px;white-space:nowrap}
 dialog{border:0;border-radius:28px 28px 0 0;padding:12px var(--pad) max(22px,env(safe-area-inset-bottom));width:min(580px,100vw);max-width:100vw;max-height:92dvh;margin:auto auto 0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}dialog[open]{animation:slide .22s ease-out}dialog::backdrop{background:#32172255;backdrop-filter:blur(3px)}@keyframes slide{from{transform:translateY(22px);opacity:.6}}dialog>.between{margin-bottom:12px}dialog .panel{padding:0 15px;margin-bottom:12px}dialog .badge{width:32px;height:32px;background:transparent}label{display:block;color:#705862;font-size:14px;margin:14px 0}input,textarea,select{background:white;border:1px solid #e9dadd;border-radius:14px;padding:11px;font-size:16px;width:100%;margin-top:5px;color:var(--ink)}textarea{resize:vertical}input[type=checkbox]{width:auto;accent-color:var(--rose)}.copy{white-space:pre-wrap;overflow-wrap:anywhere;padding:5px 0 20px}.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:11px 16px;background:#432e36;color:white;border-radius:16px;font-size:14px;pointer-events:none}.toast:empty{display:none}
-@media(min-width:640px){dialog{margin:auto;width:432px;border-radius:26px}}@media(max-height:710px){header{padding-top:12px;padding-bottom:12px}.metrics{padding:14px 0;margin:14px 0}.hero{height:245px;padding-bottom:80px}.range{font-size:46px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:640px){dialog{margin:auto;width:432px;border-radius:26px}}@media(max-height:710px){header{padding-top:12px;padding-bottom:12px}.metrics{padding:14px 0;margin:14px 0}.hero{height:245px;padding-bottom:80px}.range{font-size:46px}}
 </style>
+<link rel="stylesheet" href="motion.css">
+<script src="dates.js"></script>
 </head>
 <body>
 <div class="app"><header></header><main></main><nav aria-label="主导航"></nav><div role="status" class="toast"></div></div>
-<dialog></dialog>
+<dialog aria-labelledby="sheet-title"></dialog>
 <script>
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
 const paths={
@@ -128,19 +130,58 @@ const chart=a.map((e,i)=>'<div class="bar">'+(values[i]||'漏记')+'<i style="he
 return '<div class="summaries">'+summaries+'</div><section class="panel"><h2>周期间隔（天）</h2><div class="chart">'+(chart||'暂无完整间隔')+'</div></section><section class="panel">'+['经量','疼痛'].map((s,i)=>{let n=subset(s).length;return row('details:'+s,i?'pain':'drop',s,n?n+' 条记录':'未记录异常')}).join('')+'</section>'+cta('pdf','生成就医摘要','file')
 }
 const subset=kind=>entries.filter(e=>(!kind||e.kind===kind)&&e.d<=today&&e.d>shift(today,-months)&&e.kind!=='待确认')
-function show(animate=false){
-$('header').innerHTML='<div><h1>'+['今天','预测日历','健康回顾'][tab]+'</h1>'+(tab?'':'<p class="sub">'+year(today)+'年'+md(today)+'　周'+'日一二三四五六'[now.getDay()]+'</p>')+'</div>'+ib('settings','settings','设置与数据')
-main.innerHTML='<div class="'+(animate?'enter':'')+'">'+[home,calendar,review][tab]()+'</div>'
-$('nav').innerHTML=['首页','日历','回顾'].map((s,i)=>btn('tab:'+i,'<span>'+icon(['home','calendar','health'][i])+'</span>'+s,tab===i?'active':'')).join('')
-$('nav .active').setAttribute('aria-current','page')
-if(animate)main.scrollTop=0
-if($('.chart'))$('.chart').scrollLeft=$('.chart').scrollWidth
+const nav=$('nav')
+nav.innerHTML=['首页','日历','回顾'].map((s,i)=>btn('tab:'+i,'<span>'+icon(['home','calendar','health'][i])+'</span>'+s)).join('')
+let trigger, activeTab=-1
+const scrollPositions=[0,0,0]
+function focusAction(action){
+  const target=action && document.querySelector('[data-act="'+CSS.escape(action)+'"]')
+  ;(target||$('nav .active')).focus({preventScroll:true})
+}
+function show(effect='',direction=0){
+  const focus=document.activeElement?.dataset.act
+  const switching=tab!==activeTab
+  if(switching){
+    if(activeTab>=0) scrollPositions[activeTab]=main.scrollTop
+    $('header').innerHTML='<div><h1>'+['今天','预测日历','健康回顾'][tab]+'</h1>'+(tab?'':'<p class="sub">'+year(today)+'年'+md(today)+'　周'+'日一二三四五六'[now.getDay()]+'</p>')+'</div>'+ib('settings','settings','设置与数据')
+    nav.style.setProperty('--pos',tab*100+'%')
+    Array.from(nav.children).forEach((b,i)=>{
+      b.classList.toggle('active',i===tab)
+      if(i===tab)b.setAttribute('aria-current','page')
+      else b.removeAttribute('aria-current')
+    })
+    activeTab=tab
+  }
+  main.style.setProperty('--from',direction*14+'px')
+  main.innerHTML='<div class="'+effect+'">'+[home,calendar,review][tab]()+'</div>'
+  if(switching)main.scrollTop=scrollPositions[tab]
+  else if(effect==='enter')main.scrollTop=0
+  if($('.chart')){
+    const chart=$('.chart')
+    chart.scrollLeft=chart.scrollWidth
+    chart.querySelectorAll('.bar i').forEach((bar,i,list)=>bar.style.setProperty('--delay',Math.max(0,i-list.length+7)*30+'ms'))
+  }
+  for(const b of main.querySelectorAll('.tabs button,.summaries button,.calendar .day')){
+    b.setAttribute('aria-pressed',b.matches('.active,.selected'))
+  }
+  if(focus && !modal.open && document.activeElement===document.body)focusAction(focus)
 }
 function sheet(title,body){
-modal.innerHTML='<div class="between"><h2>'+title+'</h2>'+ib('close','close','关闭')+'</div>'+body
-if(!modal.open)modal.showModal()
-modal.scrollTop=0
+  const nested=modal.open
+  if(!nested)trigger=document.activeElement?.dataset.act
+  modal.innerHTML='<div class="between"><h2 id="sheet-title">'+title+'</h2>'+ib('close','close','关闭')+'</div><div class="'+(nested?'sheet-page':'')+'">'+body+'</div>'
+  if(!nested)modal.showModal()
+  else modal.querySelector('button').focus({preventScroll:true})
+  modal.scrollTop=0
 }
+modal.addEventListener('close',()=>{
+  if(!modal.open){focusAction(trigger);draft=''}
+})
+function fitKeyboard(){
+  if(window.visualViewport)modal.style.setProperty('--visible',Math.round(window.visualViewport.height*.94)+'px')
+}
+window.visualViewport?.addEventListener('resize',fitKeyboard)
+fitKeyboard()
 function settings(){
 sheet('设置与数据','<div class="panel">'+row('import','open','导入 TXT')+row('paste','edit','手动输入')+row('export','save','导出 TXT')+'</div><div class="panel">'+row('ics','bell','来潮提醒')+row('duration','calendar','默认经期天数',duration+' 天')+'</div><div class="panel">'+row('backup','save','导出备份')+row('restore','cycle','恢复备份')+row('clear','trash','清除本机记录')+'</div><p class="sub">界面预览 · 使用示例记录，刷新页面即可重置。</p>')
 }
@@ -148,6 +189,7 @@ function edit(i,d){
 const e=entries[i]||{d,kind:kinds[0],note:'',gap:false}
 sheet(i<0?'添加记录':'编辑记录','<form id="edit"><label>日期<input required name="date" type="date" value="'+iso(e.d)+'"></label><label>记录类型<select name="kind">'+kinds.map(k=>'<option '+(e.kind===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>详情（可选）<textarea name="note" rows="3">'+esc(e.note)+'</textarea></label><label id="gap"><input name="gap" type="checkbox" '+(e.gap?'checked':'')+'> 与上一次之间有漏记</label><p role="alert" class="danger"></p><button class="primary">保存</button></form>'+(i<0?'':btn('delete:'+i,'删除','danger text')))
 const f=$('#edit'),k=f.elements.kind
+f.oninput=()=>{f.querySelector('[role=alert]').textContent=''}
 k.onchange=()=>$('#gap').hidden=k.value!==kinds[0];k.onchange()
 f.onsubmit=ev=>{
 ev.preventDefault()
@@ -159,7 +201,7 @@ selected=d;cursor=first(d);finish('已更新示例记录')
 }
 }
 let timer
-function finish(s){modal.close();show();clearTimeout(timer);$('.toast').textContent=s;timer=setTimeout(()=>$('.toast').textContent='',2200)}
+function finish(s){modal.close();show('refreshed');clearTimeout(timer);$('.toast').textContent=s;timer=setTimeout(()=>$('.toast').textContent='',2200)}
 function download(name,data){
 let a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('ics')?'text/calendar':'text/plain;charset=utf-8'}))
@@ -169,35 +211,67 @@ function summary(){
 const a=subset(),g=gaps(starts().filter(e=>a.includes(e)))
 sheet('就医摘要预览','<p>近 '+months+' 个月 · '+a.length+' 条历史记录</p><p class="sub">'+iso(shift(today,-months))+' 至 '+iso(today)+'</p><label><input type="checkbox" id="notes"> 包含原文备注</label>'+cta('print','导出 PDF','file'))
 }
-function importRows(text,restore){
-try{
-const source=restore?JSON.parse(text).entries:text.split(/\r?\n/).flatMap(line=>{
-if(line.startsWith('@记录 '))return [JSON.parse(line.slice(4))]
-const m=line.match(/(\d{4})[-./年](\d{1,2})[-./月](\d{1,2})/)
-return m?[{date:m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),kind:kinds[0]}]:[]
-})
-const rows=restore?[]:[...entries]
-for(const e of source){
-const d=Date.parse(e.date)
-if(!isFinite(d)||!kinds.includes(e.kind)||iso(d)!==e.date)throw Error()
-if(!rows.some(a=>a.d===d&&a.kind===e.kind))rows.push({d,kind:e.kind,note:String(e.note||''),gap:!!e.gap})
+let draft='', importDays=duration
+function paste(text='',message=''){
+  draft=text
+  sheet('手动输入','<p class="sub">可混合输入日期，用逗号、分号或换行分隔。省略年份时，请先单独写一行年份。</p>'+
+    '<label>历史记录<textarea rows="6" placeholder="2025-11-01，2025/12/02&#10;2026年&#10;1.3、2月5日&#10;20260306">'+esc(text)+'</textarea></label>'+
+    '<p class="danger warnings" role="alert">'+esc(message)+'</p>'+btn('parse','预览导入','primary'))
 }
-if(!source.length)throw Error()
-sheet(restore?'恢复备份':'导入预览','<div class="copy">'+(restore?'将替换当前示例记录':'新增 '+(rows.length-entries.length)+' 条记录')+'</div><button id="apply" class="primary">确认</button>')
-$('#apply').onclick=()=>{entries=rows;finish('已更新示例记录')}
-}catch{sheet('无法导入','<p class="copy">请检查日期格式或使用本预览导出的文件。</p>'+btn('settings','返回设置','text'))}
+function importRows(text,restore=false){
+  let parsed
+  try {parsed=parseHistory(text,today,kinds,restore)}
+  catch {sheet('无法恢复','<p class="copy">请使用预览版导出的有效备份。</p>'+btn('restore','重新选择备份','primary'));return}
+  if(!restore && !parsed.rows.length){
+    paste(text,['没有识别到有效日期，请检查后重试。',...parsed.warnings].join('\n'))
+    return
+  }
+  draft=text
+  const key=e=>e.d+'|'+e.kind
+  const seen=new Set(restore?[]:entries.map(key))
+  const added=parsed.rows.filter(e=>{
+    if(seen.has(key(e)))return false
+    seen.add(key(e))
+    return true
+  })
+  const count=added.length, pending=added.filter(e=>e.kind==='待确认').length
+  const detail=added.map(e=>'<li><div class="between"><b>'+iso(e.d)+'</b><span class="'+(e.kind==='待确认'?'danger':'')+'">'+e.kind+'</span></div>'+
+    (e.note?'<small>'+esc(e.note)+'</small>':'')+'</li>').join('')
+  const days=Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===importDays?'selected':'')+'>'+(i+1)+' 天</option>').join('')
+  sheet(restore?'恢复备份':'导入预览 · 新增 '+count+' 条',
+    (restore?'<p>将用 '+count+' 条记录替换当前全部示例记录。</p>':
+      '<p>跳过重复 '+(parsed.rows.length-count)+' 条　待确认 '+pending+' 条</p>'+
+      '<label class="import-options">无结束日时的经期天数<select id="days">'+days+'</select></label>')+
+    (parsed.warnings.length?'<div class="warnings">'+esc(parsed.warnings.join('\n'))+'</div>':'')+
+    '<ul class="import-list">'+detail+'</ul><div class="import-footer">'+
+    (restore?btn('settings','取消','text'):btn('revise','返回修改','text'))+
+    '<button id="apply" class="primary" '+(!restore&&!count?'disabled':'')+'>'+(restore?'恢复备份':count?'确认导入':'没有新记录')+'</button></div>')
+  if(!restore)$('#days').onchange=e=>importDays=Number(e.target.value)
+  $('#apply').onclick=()=>{
+    if(restore)entries=added
+    else {entries=entries.concat(added);duration=importDays}
+    draft=''
+    finish((restore?'已恢复 ':'已导入 ')+count+' 条示例记录')
+  }
 }
 document.addEventListener('click',e=>{
 const el=e.target.closest('[data-act]')
 if(!el)return
+if(!modal.open)el.focus({preventScroll:true})
 const [act,arg]=el.dataset.act.split(':'),v=Number(arg)
 const rows=()=>entries.map(e=>({date:iso(e.d),kind:e.kind,note:e.note,gap:e.gap}))
 switch(act){
-case 'tab':tab=v;show(true);break
-case 'view':view=v;show(true);break
-case 'today':cursor=first(today);selected=today;show();break
-case 'day':selected=v;cursor=first(v);view=0;show();break
-case 'prev':case 'next':cursor=shift(cursor,(act==='next'?1:-1)*(view?12:1));selected=cursor;show();break
+case 'tab':if(tab!==v){tab=v;show('enter',Math.sign(v-activeTab))}break
+case 'view':if(view!==v){const dir=Math.sign(v-view);view=v;show('enter',dir)}break
+case 'today':cursor=first(today);selected=today;show('picked');break
+case 'day':{
+  const mini=view!==0,dir=Math.sign(first(v)-cursor)
+  selected=v;cursor=first(v);view=0
+  show(mini?'enter':dir?'paging':'picked',dir)
+  if(mini)focusAction('day:'+v)
+  break
+}
+case 'prev':case 'next':cursor=shift(cursor,(act==='next'?1:-1)*(view?12:1));selected=cursor;show('paging',act==='next'?1:-1);break
 case 'choose':
 sheet('选择月份','<label>年月<input type="month" value="'+iso(cursor).slice(0,7)+'"></label>'+btn('chooseOk','确定','primary'));break
 case 'chooseOk':if($('input').value){selected=cursor=Date.parse($('input').value+'-01');modal.close();show()}break
@@ -205,16 +279,26 @@ case 'settings':settings();break
 case 'close':modal.close();break
 case 'add':case 'addDate':edit(-1,act==='add'?today:selected);break
 case 'edit':edit(v);break
-case 'delete':sheet('删除这条记录？','<p class="copy">删除后将重新计算预测和回顾。</p>'+btn('remove:'+v,'删除','primary'));break
+case 'delete':{
+  const original=entries[v]
+  const form=$('#edit')
+  sheet('删除这条记录？','<p class="copy">'+iso(original.d)+' · '+original.kind+'<br>删除后将重新计算预测和回顾。</p>'+btn('remove:'+v,'删除','primary')+btn('cancelDelete','返回编辑','text'))
+  modal.querySelector('[data-act=cancelDelete]').onclick=()=>{
+    edit(v)
+    $('#edit').replaceWith(form)
+    form.elements.kind.onchange()
+  }
+  break
+}
 case 'remove':entries.splice(v,1);finish('已删除示例记录');break
-case 'months':months=v;show();break
+case 'months':if(months!==v){months=v;show('changed')}break
 case 'details':sheet(arg,'<div class="copy">'+(subset(arg).map(e=>iso(e.d)+'　'+esc(e.note)).join('\n')||'所选时段没有相关记录。')+'</div>');break
 case 'avg':{
 const g=gaps(starts()).slice(-12)
 sheet('平均周期','<p class="copy">周期是相邻两次月经首日之间的天数。最多使用最近 12 个有效间隔，已标记漏记的间隔不计入。\n\n'+(g.length<3?'至少记录 3 个有效周期间隔后显示平均周期。':'最近 '+g.length+' 个有效间隔（天）\n'+g.join('、')+'\n平均 '+avg(g)+' 天。')+'\n\n未来经期预测使用近期周期的中位数，可能与平均周期不同。</p>'+btn('close','知道了','primary'));break}
 case 'duration':sheet('默认经期天数','<label>无结束日记录时使用，范围 1–30 天<input type="number" min="1" max="30" required value="'+duration+'"></label>'+btn('applyDuration','保存','primary'));break
 case 'applyDuration':if($('input').reportValidity()){duration=Number($('input').value);finish('已更新默认经期天数')}break
-case 'clear':sheet('清除本机记录？','<p class="copy">仅清除本次预览的示例记录。</p>'+btn('clearOk','清除','primary'));break
+case 'clear':sheet('清除本机记录？','<p class="copy">仅清除本次预览的 '+entries.length+' 条记录。</p>'+btn('clearOk','清除预览记录','primary')+btn('settings','取消','text'));break
 case 'clearOk':entries=[];finish('已清除示例记录');break
 case 'pdf':summary();break
 case 'print':{
@@ -222,11 +306,21 @@ const notes=$('#notes').checked,g=gaps(starts().filter(e=>e.d>shift(today,-month
 const print=document.createElement('article')
 print.innerHTML='<h1>经期一记 · 就医摘要（预览）</h1><p>近 '+months+' 个月'+(g.length?'　平均周期 '+avg(g)+' 天':'')+'</p><hr>'+subset().sort((a,b)=>a.d-b.d).map(e=>'<p>'+iso(e.d)+'　'+e.kind+(notes?'　'+esc(e.note):'')+'</p>').join('')
 document.body.append(print);window.print();print.remove();break}
-case 'paste':sheet('手动输入','<label>每行一个日期<textarea rows="6" placeholder="2026-11-01"></textarea></label>'+btn('parse','预览','primary'));break
-case 'parse':importRows($('textarea').value,false);break
+case 'paste':importDays=duration;paste();break
+case 'revise':paste(draft);break
+case 'parse':importRows(modal.querySelector('textarea').value,false);break
 case 'import':case 'restore':{
 const input=document.createElement('input');input.type='file';input.accept=act==='restore'?'.jingji':'.txt'
-input.onchange=async()=>{if(input.files.length)importRows(await input.files[0].text(),act==='restore')};input.click();break}
+input.onchange=async()=>{
+  if(!input.files.length)return
+  importDays=duration
+  try {
+    const text=await input.files[0].text()
+    if(modal.open && el.isConnected)importRows(text,act==='restore')
+  }catch{
+    sheet('读取失败','<p class="copy">请检查文件后重试。</p>'+btn(act,'重新选择文件','primary'))
+  }
+};input.click();break}
 case 'export':download('示例记录.txt','经记记录 v1\n'+rows().map(r=>'@记录 '+JSON.stringify(r)).join('\n'));modal.close();break
 case 'backup':download('示例备份.jingji',JSON.stringify({version:2,entries:rows()}));modal.close();break
 case 'ics':{
@@ -241,7 +335,7 @@ download('示例来潮提醒.ics',lines.concat('END:VCALENDAR','').join('\r\n'))
 }
 })
 modal.addEventListener('click',e=>{if(e.target===modal&&e.clientY<modal.getBoundingClientRect().top)modal.close()})
-show()
+show('enter')
 </script>
 <style>article{display:none}@media print{.app,dialog,dialog::backdrop{display:none!important}article{display:block}body{display:block;background:white}article p{margin:10px 0}}</style>
 </body></html>

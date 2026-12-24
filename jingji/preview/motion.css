@@ -1,0 +1,83 @@
+:root {
+  --ease: cubic-bezier(.22,1,.36,1);
+  --exit: cubic-bezier(.42,0,.8,.54);
+}
+.range {font-family:inherit;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:normal}
+.range span {font-family:inherit}
+button {touch-action:manipulation;transition:background-color .18s,color .18s,transform .24s var(--ease),box-shadow .2s}
+button:active {transform:scale(.965);transition-duration:70ms}
+button.primary:active {transform:scale(.985);box-shadow:none}
+button:disabled {opacity:.5;cursor:default}
+@media(hover:hover){
+  .item:hover,.icon:hover,button.day:hover,.text:hover {background:#faf0f2;border-radius:12px}
+  .metric:hover,.tabs button:hover,nav button:hover {color:var(--rose)}
+}
+nav {position:relative;isolation:isolate}
+nav::before {
+  content:"";position:absolute;top:8px;left:12px;width:calc((100% - 24px)/3);height:33px;
+  background:radial-gradient(ellipse,#fae5ea 70%,transparent 72%) left calc(50% - 13px) top / 33px 33px no-repeat,
+             radial-gradient(ellipse,#fae5ea 70%,transparent 72%) left calc(50% + 13px) top / 33px 33px no-repeat,
+             linear-gradient(#fae5ea,#fae5ea) center/27px 33px no-repeat;
+  transform:translateX(var(--pos,0%));transition:transform .32s var(--ease);z-index:-1
+}
+nav .active span{background:transparent}
+nav .active svg {animation:settle .26s var(--ease)}
+.enter {animation:pageIn .29s var(--ease)}
+@keyframes pageIn {from{opacity:.4;transform:translateX(var(--from,0))}}
+@keyframes settle {from{transform:scale(.88);opacity:.68}}
+@keyframes reveal {from{opacity:.4;transform:translateY(7px)}}
+@keyframes fade {from{opacity:0}}
+@keyframes rise {from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.enter .range,.enter .count,.enter .metrics,.refreshed .range,.refreshed .count {animation:reveal .32s var(--ease) backwards}
+.enter .count{animation-delay:45ms}
+.enter .metrics{animation-delay:75ms}
+.enter .bunny {animation:peek .58s var(--ease) both}
+@keyframes peek{from{translate:0 10px;opacity:.2}65%{translate:0 -2px}to{translate:0 0;opacity:1}}
+.paging .grid,.paging .mini {animation:pageIn .26s var(--ease)}
+.picked .selected .dot,.refreshed .selected .dot{animation:settle .2s var(--ease)}
+.picked .calendar~*,.refreshed .item,.sheet-page,.toast:not(:empty){animation:reveal .23s var(--ease)}
+.enter .bar i,.changed .bar i{animation:rise .34s var(--ease) backwards;animation-delay:var(--delay)}
+.changed .summaries .active {animation:settle .22s var(--ease)}
+.tabs button,.summaries button {min-height:44px}
+.item,.text {min-height:44px}
+.item{padding-block:8px;min-height:55px}
+dialog,dialog::backdrop{
+  opacity:0;transition:opacity 155ms var(--exit),display 155ms allow-discrete,overlay 155ms allow-discrete
+}
+dialog {
+  transform:translateY(20px);
+  transition:opacity 155ms var(--exit),transform 155ms var(--exit),display 155ms allow-discrete,overlay 155ms allow-discrete;
+  max-height:min(94dvh, var(--visible,94dvh));scroll-padding-block:64px;
+}
+dialog[open],dialog[open]::backdrop{animation:none;opacity:1;transform:none;transition-duration:250ms;transition-timing-function:var(--ease)}
+@starting-style{
+  dialog[open]{opacity:0;transform:translateY(28px)}
+  dialog[open]::backdrop{opacity:0}
+}
+body:has(dialog[open]) main{overflow:hidden}
+dialog>.between{position:sticky;top:-12px;z-index:2;background:var(--paper);padding-top:4px}
+dialog textarea{display:block;min-height:96px}
+dialog input,dialog select,dialog textarea{transition:border-color .15s,box-shadow .15s}
+dialog :is(input,textarea,select):focus{border-color:var(--rose);box-shadow:0 0 0 3px #b3426618}
+dialog [role=alert]:not(:empty){margin:12px 0;animation:fade .16s}
+.import-list {background:white;border-radius:16px;padding:0 14px;margin:10px 0}
+.import-list li {list-style:none;padding:10px 0;font-size:14px}
+.import-list b{font-weight:500;font-variant-numeric:tabular-nums}
+.import-list li+li{border-top:1px solid var(--line)}
+.import-list small,.warnings{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+.warnings{font-size:13px;color:#963843;padding:6px 0}
+.import-footer{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;background:var(--paper);padding:10px 0 4px}
+.import-footer .text{flex:none;min-width:68px}
+.import-options{display:flex;align-items:center;justify-content:space-between}
+.import-options select{width:auto;margin:0}
+@media(prefers-reduced-motion:reduce){
+  button,button:active,button.primary:active{transform:none;scale:none;transition:color .14s,background-color .14s,opacity .14s}
+  nav::before{transition:none}
+  dialog,dialog[open],dialog::backdrop,dialog[open]::backdrop{
+    transform:none;transition:opacity 145ms,display 145ms allow-discrete,overlay 145ms allow-discrete
+  }
+  @starting-style{dialog[open]{opacity:0;transform:none}}
+  .enter,.enter :is(.range,.count,.metrics,.bunny),.picked .selected .dot,.changed .summaries .active,
+  .refreshed :is(.range,.count,.selected .dot,.item),.paging :is(.grid,.mini),.picked .calendar~*,
+  .enter .bar i,.changed .bar i,.sheet-page,nav .active svg,.toast:not(:empty){animation:fade .15s ease}
+}
