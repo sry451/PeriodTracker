@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffafa">
+<title>经期一记 · 界面预览</title>
+<style>
+:root{--ink:#432e36;--muted:#78636a;--rose:#a83f62;--pink:#f9dce2;--paper:#fffafa;--soft:#f9eef0;--line:#efe5e6;--blue:#e5e7fb;--iris:#716aa5;--pad:clamp(18px,5vw,28px);font:15px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6edef}
+[hidden]{display:none!important}*{box-sizing:border-box}body,h1,h2,p{margin:0}body{display:grid;place-items:center;min-height:100dvh}button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;transition:transform .14s,background-color .18s;-webkit-tap-highlight-color:transparent}button:active{transform:scale(.97)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}svg{vertical-align:middle;flex-shrink:0}.app{width:min(100vw,580px);height:100dvh;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden}
+@media(min-width:640px) and (min-height:740px){.app{width:460px;height:min(900px,96dvh);border-radius:32px;box-shadow:0 16px 64px #70273c12}}
+header,.row,nav,.between,.center,.primary,.item,.legend,.tabs,.metric{display:flex;align-items:center}
+header,.between{justify-content:space-between}header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 18px}h1{font-size:29px;line-height:1.3;letter-spacing:.015em}h2{font-size:19px}small,.sub{font-size:13px;color:var(--muted)}.sub{margin-top:4px}header .icon{background:white;box-shadow:0 2px 12px #592b4210}.icon,.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}.badge{background:var(--soft);color:var(--rose);width:38px;height:38px}.row{gap:10px}.center,.primary{justify-content:center;gap:8px}
+main{flex:1;overflow:auto;scrollbar-width:none;padding:0 var(--pad) 20px;overscroll-behavior:contain}.enter{animation:appear .23s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}}
+.hero{isolation:isolate;position:relative;border-radius:32px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#ffe4e4,#fff0df 75%);height:clamp(260px,43dvh,388px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(90px,14dvh,142px);color:#742e45}
+.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:"Times New Roman",serif;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count strong{font-weight:700;font-size:17px}.empty{font-size:26px;font-weight:600;margin:14px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:clamp(16px,3dvh,32px) 0;padding:20px 0;background:white;border-radius:24px;box-shadow:0 5px 24px #692a4208}.metric{flex-direction:column;gap:5px}.metric+.metric{border-left:1px solid var(--line)}.metric b{font-size:22px;font-weight:600;line-height:1.2}.metric small{display:flex;align-items:center;gap:5px;font-size:14px}.metric svg{color:var(--rose)}.primary{width:100%;min-height:54px;background:#b34266;color:white;border-radius:28px;font-size:17px;font-weight:600;box-shadow:0 6px 14px #ac405d1c}.primary:hover{background:#a3385b}
+nav{flex:none;background:#fff;box-shadow:0 -3px 24px #692a4205;border-top:1px solid #f5ebee;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}nav button{flex:1;display:grid;justify-items:center;font-size:12px;gap:2px;color:var(--muted);font-weight:500}nav span{width:60px;height:33px;display:grid;place-items:center;border-radius:22px}nav .active{color:var(--rose);font-weight:650}nav .active span{background:#fae5ea}
+.tabs{border-radius:17px;background:var(--soft);padding:4px;margin:2px 0 16px}.tabs button{flex:1;height:39px;border-radius:14px;font-size:14px}.tabs .active{background:white;color:var(--rose);font-weight:600;box-shadow:0 2px 7px #5824370e}.panel{padding:16px;background:white;border-radius:22px;margin-bottom:16px;box-shadow:0 4px 18px #50223706}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;justify-items:center;row-gap:4px}.day{height:clamp(36px,5.4dvh,48px);width:100%;display:grid;place-items:center;position:relative}.dot{width:min(36px,100%);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-variant-numeric:tabular-nums}.actual{background:var(--pink);color:#82344c}.expected{background:var(--blue);color:#504882}.start{box-shadow:inset 0 0 0 1.6px var(--rose)}.first{box-shadow:inset 0 0 0 1.6px var(--iris)}.selected .dot{outline:2px solid var(--ink);outline-offset:2px}.today{color:var(--rose);font-weight:750;text-decoration:underline;text-underline-offset:3px}.other{color:#a38f97}.note:after{content:'';position:absolute;bottom:1px;width:4px;height:4px;border-radius:50%;background:#90485e}.week{font-size:12px;color:var(--muted);padding:10px 0 6px}.calendar{padding:8px 10px 15px}.legend{flex-wrap:wrap;gap:7px 12px;font-size:11px;color:#6f5c65;justify-content:center;margin-top:14px}.legend i{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:4px}.text{color:var(--rose);font-size:14px;font-weight:550;min-height:40px}.month{font-size:18px;font-weight:600}.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mini button{padding:10px 5px;align-self:start;margin:0}.mini .grid{font-size:11px;gap:1px}.mini .week{font-size:10px}.mini .day{height:auto}.mini .dot{max-width:22px}.mini .note:after{width:3px;height:3px;bottom:0}.mini b{font-size:14px}.item{width:100%;text-align:left;gap:12px;min-height:55px}.item+.item{border-top:1px solid var(--line)}.item span:nth-child(2){flex:1;overflow-wrap:anywhere}.item small{display:block}.item>svg:last-child{color:#9c838a}.danger{color:#ab3342}
+.summaries{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summaries button{text-align:left;display:grid;gap:4px;box-shadow:inset 0 0 0 1px var(--line)}.summaries .active{background:#fbe6e9;box-shadow:inset 0 0 0 1.5px #b94b6e;color:#842e4c}.summaries strong{font-size:21px}.chart{display:flex;align-items:end;gap:9px;overflow:auto;min-height:164px;padding:12px 0 6px;scrollbar-width:thin}.bar{min-width:41px;flex:1;display:grid;justify-items:center;gap:3px;font:13px/1.4 system-ui}.bar i{background:linear-gradient(#ce6786,#f2b9c9);border-radius:8px 8px 3px 3px;width:19px}.bar small{font-size:11px;white-space:nowrap}
+dialog{border:0;border-radius:28px 28px 0 0;padding:12px var(--pad) max(22px,env(safe-area-inset-bottom));width:min(580px,100vw);max-width:100vw;max-height:92dvh;margin:auto auto 0;background:var(--paper);color:var(--ink);overscroll-behavior:contain}dialog[open]{animation:slide .22s ease-out}dialog::backdrop{background:#32172255;backdrop-filter:blur(3px)}@keyframes slide{from{transform:translateY(22px);opacity:.6}}dialog>.between{margin-bottom:12px}dialog .panel{padding:0 15px;margin-bottom:12px}dialog .badge{width:32px;height:32px;background:transparent}label{display:block;color:#705862;font-size:14px;margin:14px 0}input,textarea,select{background:white;border:1px solid #e9dadd;border-radius:14px;padding:11px;font-size:16px;width:100%;margin-top:5px;color:var(--ink)}textarea{resize:vertical}input[type=checkbox]{width:auto;accent-color:var(--rose)}.copy{white-space:pre-wrap;overflow-wrap:anywhere;padding:5px 0 20px}.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:11px 16px;background:#432e36;color:white;border-radius:16px;font-size:14px;pointer-events:none}.toast:empty{display:none}
+@media(min-width:640px){dialog{margin:auto;width:432px;border-radius:26px}}@media(max-height:710px){header{padding-top:12px;padding-bottom:12px}.metrics{padding:14px 0;margin:14px 0}.hero{height:245px;padding-bottom:80px}.range{font-size:46px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app"><header></header><main></main><nav aria-label="主导航"></nav><div role="status" class="toast"></div></div>
+<dialog></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const paths={
+settings:'M4 7h4m4 0h8M4 17h8m4 0h4M10 4a3 3 0 1 0 .001 6A3 3 0 0 0 10 4M14 14a3 3 0 1 0 .001 6A3 3 0 0 0 14 14',
+home:'M3 10 10.7 3.6q1.3-1 2.6 0L21 10v9a2 2 0 0 1-2 2h-5v-6h-4v6H5a2 2 0 0 1-2-2Z',
+calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.1M8 17h1m3 0h1',
+health:'M4 20V10m8 10V4m8 16v-7',plus:'M12 4v16M4 12h16',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',close:'m6 6 12 12M6 18 18 6',
+cycle:'M21 11a9 9 0 0 0-16-5L3 9m0-5v5h5m-5 4a9 9 0 0 0 16 5l2-3m0 5v-5h-5',
+drop:'M12 2Q5 11 5 14a7 7 0 0 0 14 0Q19 11 12 2ZM8.5 14q0 3 3 3.5',
+pain:'M14 2 4 14h7l-1 8 10-12h-7Z',edit:'m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4',
+file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',open:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4Zm6 3q2 2 4 0',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5m0-9v.2'}
+const icon=(id,n=22)=>'<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(id==='health'?2.8:1.8)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>'
+function landscape(){
+let seed=11,random=()=> (seed=seed*16807%2147483647)/2147483647
+let s='<svg class="land" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hill" x2="0" y2="1"><stop stop-color="#f6b5b7"/><stop offset="1" stop-color="#f4a0ac"/></linearGradient><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter><g id="petal"><path d="M0 0Q-9-6-5-13Q-2-17 0-14Q4-17 6-12Q8-6 0 0" fill="currentColor"/><path d="M0 0v-9" stroke="#fff" opacity=".36"/></g></defs>'
+s+='<circle cx="205" cy="253" r="56" fill="#fff9df" opacity=".85"/><path fill="#ffd4c8" d="M0 194Q50 185 149 240T400 213V360H0"/><path fill="#fac4c0" d="M400 197Q364 185 273 229T0 248V360H400"/><path fill="#ffdfc9" d="M0 260Q74 231 168 262T400 247V360H0"/><path fill="url(#hill)" d="M0 246Q80 311 233 275T400 263V360H0"/>'
+for(let i=0;i<135;i++){
+let x=random()*400,y=291+random()*80-Math.abs(x-190)*.11
+s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(random()*3+.6)+'" ry="1.5" fill="'+(i%2?'#fff4db':'#d9768c')+'" opacity=".58"/>'
+}
+function flower(x,y,r,c,angle){
+let p='<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+r+')" color="'+c+'">'
+for(let n=0;n<6;n++)p+='<use href="#petal" transform="rotate('+n*60+')"/>'
+return p+'<circle r="4.2" fill="#ffcf74"/><circle cx="-1" cy="-1" r="2" fill="#ffe8a7"/></g>'
+}
+function garden(flip){
+let a='<g transform="'+(flip?'translate(400 0) scale(-1 1)':'')+'">'
+for(let i=0;i<22;i++){
+let x=random()*133-8,y=240+x*.76+random()*50-(flip?7:0),h=380-y,t=random()*48-30
+a+='<g transform="translate('+x+' '+y+') rotate('+t+')"><path d="M0 0Q-8 45 3 '+h+'" stroke="#a06570" stroke-width="2" fill="none"/>'
+for(let k=0;k<3;k++)a+='<path transform="translate(-3 '+(22+k*27)+') scale('+(k%2?-1:1)+' 1)" fill="'+['#c87586','#b05c75','#d9818f'][k]+'" d="M0 6Q-26 0-22-20Q-3-14 0 6"/>'
+a+=flower(0,0,.36+random()*.72,['#fff6eb','#ee7489','#ffdee1','#fff4ed','#d85875'][i%5],random()*60)+'</g>'
+}
+return a+'</g>'
+}
+const left=garden(false),right=garden(true)
+const bunny='<svg class="bunny" aria-hidden="true" viewBox="0 0 180 156"><g transform="translate(90 75)"><ellipse cy="56" rx="52" ry="8" fill="#c5587060"/><g fill="#fffaf1" stroke="#e9bbad" stroke-width="1.3"><path d="M-32 50Q-39 5 0 2Q34 5 32 50Q28 62 0 60Q-28 62-32 50Z"/><ellipse cx="-27" cy="54" rx="12" ry="6"/><ellipse cx="27" cy="54" rx="12" ry="6"/><path d="M-25-18C-50-71-20-86-10-26H7C11-86 42-72 22-17C54 9 33 31 0 30C-37 31-55 6-25-18Z"/></g><path d="M-23-23Q-39-68-25-52Q-19-43-16-25M12-24Q18-64 24-52Q28-43 18-21" fill="#f5bbbc"/><g fill="#623d41"><ellipse cx="-15" cy="2" rx="2.6" ry="3.6"/><ellipse cx="15" cy="2" rx="2.6" ry="3.6"/></g><path d="M-5 7q2 4 5 0q3 4 5 0" fill="none" stroke="#7e5254" stroke-width="1.6" stroke-linecap="round"/><g fill="#ffbdba"><ellipse cx="-26" cy="9" rx="7" ry="4"/><ellipse cx="26" cy="9" rx="7" ry="4"/></g><path d="M-22 31Q-20 48-6 42M22 31Q20 48 6 42" stroke="#edd0be" stroke-width="2" fill="none"/>'+flower(-24,-17,.7,'#ec7794',15)+'</g></svg>'
+for(const [x,y,a,k] of [[45,55,-60,1],[335,73,36,.85],[304,178,44,.68],[91,181,-37,.55],[370,27,85,.6],[30,154,30,.55],[135,242,62,.66],[268,244,42,.5]])s+='<use href="#petal" color="#f19aa6" opacity=".68" transform="translate('+x+' '+y+') rotate('+a+') scale('+k+')"/>'
+return s+'<rect width="100%" height="100%" opacity=".085" filter="url(#paper)"/></svg>'+bunny+
+['left','right'].map((side,i)=>'<svg aria-hidden="true" class="garden '+side+'" viewBox="'+(i?220:0)+' 200 180 160">'+(i?right:left)+'</svg>').join('')
+}
+const art=landscape(),day=86400000,iso=d=>new Date(d).toISOString().slice(0,10),date=d=>new Date(d).getUTCDate(),month=d=>new Date(d).getUTCMonth()+1,year=d=>new Date(d).getUTCFullYear(),md=d=>month(d)+'月'+date(d)+'日',now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),first=d=>Date.UTC(year(d),month(d)-1,1),shift=(d,n)=>Date.UTC(year(d),month(d)-1+n,Math.min(date(d),new Date(Date.UTC(year(d),month(d)+n,0)).getUTCDate()))
+const kinds=['月经开始','待确认','最后出血日','经量','疼痛','用药','就诊','备注']
+let tab=0,view=0,selected=today,cursor=first(today),months=6,entries=[],duration=7
+let t=today-day*3
+for(const gap of [27,28,25,27,29,26,28,27,30,25,27,24,29,28]){entries.push({d:t,kind:kinds[0],note:'',gap:false});t-=gap*day}
+entries.push({d:today-day*2,kind:'疼痛',note:'轻微',gap:false})
+const starts=()=>entries.filter(e=>e.kind===kinds[0]&&e.d<=today).sort((a,b)=>a.d-b.d)
+const gaps=a=>a.slice(1).flatMap((e,i)=>e.gap?[]:[(e.d-a[i].d)/day])
+const avg=a=>Math.round(a.reduce((s,v)=>s+v,0)/a.length)
+function forecast(){
+let a=starts(),g=gaps(a.slice(Math.max(0,a.findLastIndex(e=>e.gap)))).slice(-12).sort((a,b)=>a-b)
+if(g.length<3)return []
+const last=a.at(-1).d,trim=g.length===12?1:0,step=avg([g[Math.floor((g.length-1)/2)],g[Math.floor(g.length/2)]])
+if(last+g.at(-1-trim)*day<today||step<1)return []
+let out=[]
+for(let d=last+g[trim]*day;d<=shift(today,6);d+=day*step)out.push(d)
+return out
+}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const btn=(act,content,cls='',label='')=>'<button type="button" data-act="'+act+'" class="'+cls+'" '+(label?'aria-label="'+label+'" title="'+label+'"':'')+'>'+content+'</button>'
+const ib=(a,i,l)=>btn(a,icon(i),'icon',l),cta=(a,label,i)=>btn(a,icon(i)+label,'primary'),row=(a,i,label,detail='')=>btn(a,'<span class="badge">'+icon(i,20)+'</span><span>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+icon('right',17),'item')
+function home(){
+const a=starts(),g=gaps(a).slice(-12),d=forecast()[0],end=d+(duration-1)*day,n=(d-today)/day
+return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距预计经期还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')+'<p class="preview-note">示例数据 · 刷新后重置</p>'
+}
+function calendar(){
+const periods=starts(),pred=forecast(),legend='<div class="legend">'+['经期首日','经期','预计首日','预计经期'].map((s,i)=>'<span><i class="'+['actual start','actual','expected first','expected'][i]+'"></i>'+s+'</span>').join('')+'</div>'
+function grid(m,mini){
+const off=(new Date(m).getUTCDay()+6)%7,len=(shift(m,1)-m)/day
+let html='<div class="grid">'+Array.from('一二三四五六日',w=>'<span class="week">'+(mini?'':'周')+w+'</span>').join('')
+for(let i=-off;i<Math.ceil((off+len)/7)*7-off;i++){
+const d=m+day*i,out=i<0||i>=len
+if(out&&mini){html+='<span></span>';continue}
+const last=periods.findLast(e=>e.d<=d)?.d,ends=entries.filter(e=>e.kind===kinds[2]&&e.d>=last).map(e=>e.d),end=ends.length?Math.min(...ends):last+(duration-1)*day
+const recorded=d<=end&&d<=today,expected=d<=end&&d>today||pred.some(f=>f<=d&&d<f+duration*day),noted=entries.some(e=>e.d===d&&e.note)
+const code=(recorded?'actual':expected?'expected':'')+(last===d?' start':pred.includes(d)?' first':'')
+const text='<span class="dot '+code+'">'+date(d)+'</span>',cls='day'+(d===today?' today':'')+(d===selected&&!mini?' selected':'')+(out?' other':'')+(noted?' note':'')
+html+=mini?'<span class="'+cls+'">'+text+'</span>':btn('day:'+d,text,cls,iso(d)+' '+(last===d?'经期首日':recorded?'经期':expected?'预计经期':''))
+}
+return html+'</div>'
+}
+let html='<div class="tabs">'+['月历','年历','未来六个月'].map((s,i)=>btn('view:'+i,s,view===i?'active':'')).join('')+'</div>'
+const move='<div class="between">'+ib('prev','left',view?'上一年':'上个月')+btn('choose',year(cursor)+'年'+(view?'':month(cursor)+'月')+icon('down',16),'month')+ib('next','right',view?'下一年':'下个月')+'</div>'
+if(view)return html+(view===1?move+(year(cursor)!==year(today)?btn('today','回到本年','text'):''):'')+legend+'<div class="mini">'+Array.from({length:view===1?12:6},(_,i)=>{
+const m=view===1?Date.UTC(year(cursor),i):shift(first(today),i)
+return btn('day:'+m,'<b>'+(view===2?year(m)+'年':'')+month(m)+'月</b>'+grid(m,true),'panel')
+}).join('')+'</div>'
+let items=entries.map((e,i)=>e.d===selected?row('edit:'+i,'edit',e.kind,e.note):'').join('')
+return html+'<section class="panel calendar">'+move+grid(cursor,false)+legend+'</section><div class="between"><h2>'+md(selected)+'</h2>'+btn('today','回到本月','text')+'</div>'+(items||'<p class="sub">这一天还没有记录</p>')+btn('addDate',icon('plus',18)+'添加记录','text')
+}
+function review(){
+let list=starts().filter(e=>e.d>shift(today,-months)),a=list.slice(1)
+const summaries=[6,12].map(m=>{
+let g=gaps(starts().filter(e=>e.d>shift(today,-m)))
+return btn('months:'+m,(m===6?'近半年':'近一年')+'<strong>'+(g.length?'平均 '+avg(g)+' 天':'暂无数据')+'</strong><small>'+g.length+' 个完整间隔</small><small>'+(g.length?Math.min(...g)+'–'+Math.max(...g)+' 天':'')+'</small>','panel '+(m===months?'active':''))
+}).join('')
+const values=a.map((e,i)=>e.gap?0:(e.d-list[i].d)/day),max=Math.max(...values,1)
+const chart=a.map((e,i)=>'<div class="bar">'+(values[i]||'漏记')+'<i style="height:'+(values[i]/max*98)+'px"></i><small>'+iso(e.d).slice(5)+'</small></div>').join('')
+return '<div class="summaries">'+summaries+'</div><section class="panel"><h2>周期间隔（天）</h2><div class="chart">'+(chart||'暂无完整间隔')+'</div></section><section class="panel">'+['经量','疼痛'].map((s,i)=>{let n=subset(s).length;return row('details:'+s,i?'pain':'drop',s,n?n+' 条记录':'未记录异常')}).join('')+'</section>'+cta('pdf','生成就医摘要','file')
+}
+const subset=kind=>entries.filter(e=>(!kind||e.kind===kind)&&e.d<=today&&e.d>shift(today,-months)&&e.kind!=='待确认')
+function show(animate=false){
+$('header').innerHTML='<div><h1>'+['今天','预测日历','健康回顾'][tab]+'</h1>'+(tab?'':'<p class="sub">'+year(today)+'年'+md(today)+'　周'+'日一二三四五六'[now.getDay()]+'</p>')+'</div>'+ib('settings','settings','设置与数据')
+main.innerHTML='<div class="'+(animate?'enter':'')+'">'+[home,calendar,review][tab]()+'</div>'
+$('nav').innerHTML=['首页','日历','回顾'].map((s,i)=>btn('tab:'+i,'<span>'+icon(['home','calendar','health'][i])+'</span>'+s,tab===i?'active':'')).join('')
+$('nav .active').setAttribute('aria-current','page')
+if(animate)main.scrollTop=0
+if($('.chart'))$('.chart').scrollLeft=$('.chart').scrollWidth
+}
+function sheet(title,body){
+modal.innerHTML='<div class="between"><h2>'+title+'</h2>'+ib('close','close','关闭')+'</div>'+body
+if(!modal.open)modal.showModal()
+modal.scrollTop=0
+}
+function settings(){
+sheet('设置与数据','<div class="panel">'+row('import','open','导入 TXT')+row('paste','edit','手动输入')+row('export','save','导出 TXT')+'</div><div class="panel">'+row('ics','bell','来潮提醒')+row('duration','calendar','默认经期天数',duration+' 天')+'</div><div class="panel">'+row('backup','save','导出备份')+row('restore','cycle','恢复备份')+row('clear','trash','清除本机记录')+'</div><p class="sub">界面预览 · 使用示例记录，刷新页面即可重置。</p>')
+}
+function edit(i,d){
+const e=entries[i]||{d,kind:kinds[0],note:'',gap:false}
+sheet(i<0?'添加记录':'编辑记录','<form id="edit"><label>日期<input required name="date" type="date" value="'+iso(e.d)+'"></label><label>记录类型<select name="kind">'+kinds.map(k=>'<option '+(e.kind===k?'selected':'')+'>'+k+'</option>').join('')+'</select></label><label>详情（可选）<textarea name="note" rows="3">'+esc(e.note)+'</textarea></label><label id="gap"><input name="gap" type="checkbox" '+(e.gap?'checked':'')+'> 与上一次之间有漏记</label><p role="alert" class="danger"></p><button class="primary">保存</button></form>'+(i<0?'':btn('delete:'+i,'删除','danger text')))
+const f=$('#edit'),k=f.elements.kind
+k.onchange=()=>$('#gap').hidden=k.value!==kinds[0];k.onchange()
+f.onsubmit=ev=>{
+ev.preventDefault()
+const data=new FormData(f),d=Date.parse(data.get('date')),kind=k.value
+if(d>today&&kind!=='待确认')return $('[role=alert]').textContent='未来日期请保存为「待确认」'
+if(entries.some((v,j)=>j!==i&&v.d===d&&v.kind===kind))return $('[role=alert]').textContent='当天已有同类记录，请在日历中编辑'
+entries[i<0?entries.length:i]={d,kind,note:data.get('note').trim(),gap:kind===kinds[0]&&data.has('gap')}
+selected=d;cursor=first(d);finish('已更新示例记录')
+}
+}
+let timer
+function finish(s){modal.close();show();clearTimeout(timer);$('.toast').textContent=s;timer=setTimeout(()=>$('.toast').textContent='',2200)}
+function download(name,data){
+let a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('ics')?'text/calendar':'text/plain;charset=utf-8'}))
+a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function summary(){
+const a=subset(),g=gaps(starts().filter(e=>a.includes(e)))
+sheet('就医摘要预览','<p>近 '+months+' 个月 · '+a.length+' 条历史记录</p><p class="sub">'+iso(shift(today,-months))+' 至 '+iso(today)+'</p><label><input type="checkbox" id="notes"> 包含原文备注</label>'+cta('print','导出 PDF','file'))
+}
+function importRows(text,restore){
+try{
+const source=restore?JSON.parse(text).entries:text.split(/\r?\n/).flatMap(line=>{
+if(line.startsWith('@记录 '))return [JSON.parse(line.slice(4))]
+const m=line.match(/(\d{4})[-./年](\d{1,2})[-./月](\d{1,2})/)
+return m?[{date:m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'),kind:kinds[0]}]:[]
+})
+const rows=restore?[]:[...entries]
+for(const e of source){
+const d=Date.parse(e.date)
+if(!isFinite(d)||!kinds.includes(e.kind)||iso(d)!==e.date)throw Error()
+if(!rows.some(a=>a.d===d&&a.kind===e.kind))rows.push({d,kind:e.kind,note:String(e.note||''),gap:!!e.gap})
+}
+if(!source.length)throw Error()
+sheet(restore?'恢复备份':'导入预览','<div class="copy">'+(restore?'将替换当前示例记录':'新增 '+(rows.length-entries.length)+' 条记录')+'</div><button id="apply" class="primary">确认</button>')
+$('#apply').onclick=()=>{entries=rows;finish('已更新示例记录')}
+}catch{sheet('无法导入','<p class="copy">请检查日期格式或使用本预览导出的文件。</p>'+btn('settings','返回设置','text'))}
+}
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-act]')
+if(!el)return
+const [act,arg]=el.dataset.act.split(':'),v=Number(arg)
+const rows=()=>entries.map(e=>({date:iso(e.d),kind:e.kind,note:e.note,gap:e.gap}))
+switch(act){
+case 'tab':tab=v;show(true);break
+case 'view':view=v;show(true);break
+case 'today':cursor=first(today);selected=today;show();break
+case 'day':selected=v;cursor=first(v);view=0;show();break
+case 'prev':case 'next':cursor=shift(cursor,(act==='next'?1:-1)*(view?12:1));selected=cursor;show();break
+case 'choose':
+sheet('选择月份','<label>年月<input type="month" value="'+iso(cursor).slice(0,7)+'"></label>'+btn('chooseOk','确定','primary'));break
+case 'chooseOk':if($('input').value){selected=cursor=Date.parse($('input').value+'-01');modal.close();show()}break
+case 'settings':settings();break
+case 'close':modal.close();break
+case 'add':case 'addDate':edit(-1,act==='add'?today:selected);break
+case 'edit':edit(v);break
+case 'delete':sheet('删除这条记录？','<p class="copy">删除后将重新计算预测和回顾。</p>'+btn('remove:'+v,'删除','primary'));break
+case 'remove':entries.splice(v,1);finish('已删除示例记录');break
+case 'months':months=v;show();break
+case 'details':sheet(arg,'<div class="copy">'+(subset(arg).map(e=>iso(e.d)+'　'+esc(e.note)).join('\n')||'所选时段没有相关记录。')+'</div>');break
+case 'avg':{
+const g=gaps(starts()).slice(-12)
+sheet('平均周期','<p class="copy">周期是相邻两次月经首日之间的天数。最多使用最近 12 个有效间隔，已标记漏记的间隔不计入。\n\n'+(g.length<3?'至少记录 3 个有效周期间隔后显示平均周期。':'最近 '+g.length+' 个有效间隔（天）\n'+g.join('、')+'\n平均 '+avg(g)+' 天。')+'\n\n未来经期预测使用近期周期的中位数，可能与平均周期不同。</p>'+btn('close','知道了','primary'));break}
+case 'duration':sheet('默认经期天数','<label>无结束日记录时使用，范围 1–30 天<input type="number" min="1" max="30" required value="'+duration+'"></label>'+btn('applyDuration','保存','primary'));break
+case 'applyDuration':if($('input').reportValidity()){duration=Number($('input').value);finish('已更新默认经期天数')}break
+case 'clear':sheet('清除本机记录？','<p class="copy">仅清除本次预览的示例记录。</p>'+btn('clearOk','清除','primary'));break
+case 'clearOk':entries=[];finish('已清除示例记录');break
+case 'pdf':summary();break
+case 'print':{
+const notes=$('#notes').checked,g=gaps(starts().filter(e=>e.d>shift(today,-months)))
+const print=document.createElement('article')
+print.innerHTML='<h1>经期一记 · 就医摘要（预览）</h1><p>近 '+months+' 个月'+(g.length?'　平均周期 '+avg(g)+' 天':'')+'</p><hr>'+subset().sort((a,b)=>a.d-b.d).map(e=>'<p>'+iso(e.d)+'　'+e.kind+(notes?'　'+esc(e.note):'')+'</p>').join('')
+document.body.append(print);window.print();print.remove();break}
+case 'paste':sheet('手动输入','<label>每行一个日期<textarea rows="6" placeholder="2026-11-01"></textarea></label>'+btn('parse','预览','primary'));break
+case 'parse':importRows($('textarea').value,false);break
+case 'import':case 'restore':{
+const input=document.createElement('input');input.type='file';input.accept=act==='restore'?'.jingji':'.txt'
+input.onchange=async()=>{if(input.files.length)importRows(await input.files[0].text(),act==='restore')};input.click();break}
+case 'export':download('示例记录.txt','经记记录 v1\n'+rows().map(r=>'@记录 '+JSON.stringify(r)).join('\n'));modal.close();break
+case 'backup':download('示例备份.jingji',JSON.stringify({version:2,entries:rows()}));modal.close();break
+case 'ics':{
+const dates=forecast().filter(d=>new Date(iso(d)+'T09:00:00')>new Date())
+if(!dates.length){finish('未来六个月暂无可添加的预计首日');break}
+const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jingji//Preview//ZH']
+for(let d of dates){
+let key=iso(d).replaceAll('-','')
+lines.push('BEGIN:VEVENT','UID:'+key+'T090000@jingji.local','DTSTAMP:'+new Date().toISOString().slice(0,19).replace(/[-:]/g,'')+'Z','DTSTART:'+key+'T090000','DTEND:'+key+'T091500','SUMMARY:预计来潮首日（示例）','CLASS:PRIVATE','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:预计来潮首日','TRIGGER:PT0M','END:VALARM','END:VEVENT')
+}
+download('示例来潮提醒.ics',lines.concat('END:VCALENDAR','').join('\r\n'));modal.close();break}
+}
+})
+modal.addEventListener('click',e=>{if(e.target===modal&&e.clientY<modal.getBoundingClientRect().top)modal.close()})
+show()
+</script>
+<style>article{display:none}@media print{.app,dialog,dialog::backdrop{display:none!important}article{display:block}body{display:block;background:white}article p{margin:10px 0}}</style>
+</body></html>
