@@ -1,0 +1,26 @@
+name: jingji
+description: 私密的中文月经记录、预测与健康回顾
+publish_to: none
+version: 0.1.2+3
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  web: ^1.1.1
+  cryptography: ^2.7.0
+  shared_preferences: ^2.5.3
+  pdf: ^3.11.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/OFL.txt
+  fonts:
+    - family: NotoSC
+      fonts:
+        - asset: assets/NotoSansSC.ttf

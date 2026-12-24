@@ -1,0 +1,36 @@
+# Private records, exports and screenshots
+*.ics
+*.jingji
+*.pdf
+*.txt
+!jingji/assets/OFL.txt
+/*.png
+/generated_images/
+
+# Local tools
+.DS_Store
+/.agents/
+/.claude/
+/.codebuddy/
+/.trae/
+/.codex/
+/skills-lock.json
+
+# Credentials, signing files and local configuration
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+*.mobileprovision
+key.properties
+local.properties
+
+# Build outputs
+build/
+*.apk
+*.aab
+*.ipa
