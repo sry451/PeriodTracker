@@ -1,0 +1,9 @@
+{
+  "name":"经期一记","short_name":"经期一记","lang":"zh-CN",
+  "id":"/","start_url":"/","scope":"/","display":"standalone",
+  "background_color":"#fffafa","theme_color":"#fffafa",
+  "icons":[
+    {"src":"/icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"/icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

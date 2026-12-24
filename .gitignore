@@ -34,3 +34,10 @@ build/
 *.apk
 *.aab
 *.ipa
+
+# Local PWA deployment
+node_modules/
+.wrangler/
+.dev.vars*
+/dist/
+/pwa/*.local.*
