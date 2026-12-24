@@ -2,12 +2,6 @@ name: Publish PWA
 on:
   push:
     branches: [PWA]
-    paths:
-      - "jingji/preview/**"
-      - "jingji/web/icons/**"
-      - "jingji/test/**"
-      - "pwa/**"
-      - "functions/**"
   workflow_dispatch:
 permissions:
   contents: read

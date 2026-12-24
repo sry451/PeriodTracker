@@ -25,7 +25,7 @@ sh pwa/check.sh && node pwa/test.mjs &&
 npx wrangler@4.177.0 pages deploy dist --project-name periodtracker --branch PWA
 ```
 
-- GitHub Actions 自动部署使用仓库变量 CLOUDFLARE_ACCOUNT_ID 和 Actions 密钥 CLOUDFLARE_API_TOKEN。令牌仅需此账户的 Cloudflare Pages 编辑权限。请勿将令牌提交到仓库。配置完成后可在 Actions → Publish PWA → Run workflow 手动验证。后续向 PWA 分支推送网页、图标、函数或测试改动时自动检测和发布。仅使用免费额度，请勿开启付费超额使用。
+- GitHub Actions 自动部署使用仓库变量 CLOUDFLARE_ACCOUNT_ID 和 Actions 密钥 CLOUDFLARE_API_TOKEN。令牌仅需此账户的 Cloudflare Pages 编辑权限。请勿将令牌提交到仓库。配置完成后可在 Actions → Publish PWA → Run workflow 手动验证。后续每次推送到 PWA 分支都会自动测试、构建并发布网页和 Pages Functions。仅使用免费额度，请勿开启付费超额使用。
 - 定时 Worker periodtracker-reminders 每五分钟检查通知队列，无对外 HTTP 入口。修改调度逻辑后需要单独部署，避免向自动部署令牌授予 Workers 管理权限。运行 `node pwa/worker-config.mjs <D1数据库ID> https://periodtracker-6c2.pages.dev` 生成不入库的配置，再运行 `npx wrangler@4.177.0 deploy --config pwa/worker.local.json`。
 
 ## 隐私与在线服务
