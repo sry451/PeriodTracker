@@ -13,7 +13,13 @@ header,.row,nav,.between,.center,.primary,.item,.legend,.tabs,.metric{display:fl
 header,.between{justify-content:space-between}header{padding:calc(20px + env(safe-area-inset-top)) var(--pad) 18px}h1{font-size:29px;line-height:1.3;letter-spacing:.015em}h2{font-size:19px}small,.sub{font-size:13px;color:var(--muted)}.sub{margin-top:4px}header .icon{background:white;box-shadow:0 2px 12px #592b4210}.icon,.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none}.badge{background:var(--soft);color:var(--rose);width:38px;height:38px}.row{gap:10px}.center,.primary{justify-content:center;gap:8px}
 main{flex:1;overflow:auto;scrollbar-width:none;padding:0 var(--pad) 20px;overscroll-behavior:contain}.enter{animation:appear .23s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(4px)}}
 .hero{isolation:isolate;position:relative;border-radius:32px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#ffe4e4,#fff0df 75%);height:clamp(260px,43dvh,388px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:clamp(90px,14dvh,142px);color:#742e45}
-.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:inherit;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count strong{font-weight:700;font-size:17px}.empty{font-size:26px;font-weight:600;margin:14px 0}
+.bunny,.garden{position:absolute;bottom:0;z-index:-1;pointer-events:none}.bunny{height:42%;left:50%;transform:translateX(-50%)}.garden{height:44%;max-width:46%;overflow:visible}.garden.left{left:0}.garden.right{right:0}.item[data-act="clear"],.item[data-act="clear"] .badge,.item[data-act="clear"]>svg{color:#ae3040}.hero svg.land{position:absolute;bottom:0;left:0;width:100%;height:100%;z-index:-1}.overline{font-size:16px;font-weight:550;letter-spacing:.05em}.range{font-size:clamp(38px,7.6dvh,64px);line-height:1.15;font-family:inherit;letter-spacing:-.025em;padding:10px 0 14px;white-space:nowrap;font-variant-numeric:lining-nums}.range span{font:600 .39em "PingFang SC",sans-serif;margin:0 6px;vertical-align:.13em}.range.long{font-size:clamp(32px,10vw,47px)}.preview-note{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.hero{container-type:inline-size}.range{max-width:100%;font-size:min(16cqw,7.6dvh,64px)}.range.long{font-size:min(11.8cqw,6.6dvh,52px)}.count{font-size:14px;letter-spacing:.04em;color:#88435a}.count:has(strong){font-size:clamp(17px,5.3cqw,23px);font-weight:600;color:#812c4d;line-height:1.25;letter-spacing:.015em}
+.count strong{font-weight:700;font-size:1.38em;color:#a4355a;line-height:1}
+.calendar-top{position:sticky;top:0;z-index:2;background:var(--paper);padding:2px 0 12px;display:flow-root}
+.calendar-top .tabs{margin-top:0}
+.calendar-top+.mini{margin-top:0}
+@media(max-height:710px){.hero .range{padding:6px 0}.hero .count:has(strong){font-size:17px}}
+.empty{font-size:26px;font-weight:600;margin:14px 0}
 .metrics{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:clamp(16px,3dvh,32px) 0;padding:20px 0;background:white;border-radius:24px;box-shadow:0 5px 24px #692a4208}.metric{flex-direction:column;gap:5px}.metric+.metric{border-left:1px solid var(--line)}.metric b{font-size:22px;font-weight:600;line-height:1.2}.metric small{display:flex;align-items:center;gap:5px;font-size:14px}.metric svg{color:var(--rose)}.primary{width:100%;min-height:54px;background:#b34266;color:white;border-radius:28px;font-size:17px;font-weight:600;box-shadow:0 6px 14px #ac405d1c}.primary:hover{background:#a3385b}
 nav{flex:none;background:#fff;box-shadow:0 -3px 24px #692a4205;border-top:1px solid #f5ebee;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}nav button{flex:1;display:grid;justify-items:center;font-size:12px;gap:2px;color:var(--muted);font-weight:500}nav span{width:60px;height:33px;display:grid;place-items:center;border-radius:22px}nav .active{color:var(--rose);font-weight:650}nav .active span{background:#fae5ea}
 .tabs{border-radius:17px;background:var(--soft);padding:4px;margin:2px 0 16px}.tabs button{flex:1;height:39px;border-radius:14px;font-size:14px}.tabs .active{background:white;color:var(--rose);font-weight:600;box-shadow:0 2px 7px #5824370e}.panel{padding:16px;background:white;border-radius:22px;margin-bottom:16px;box-shadow:0 4px 18px #50223706}
@@ -92,7 +98,7 @@ const btn=(act,content,cls='',label='')=>'<button type="button" data-act="'+act+
 const ib=(a,i,l)=>btn(a,icon(i),'icon',l),cta=(a,label,i)=>btn(a,icon(i)+label,'primary'),row=(a,i,label,detail='')=>btn(a,'<span class="badge">'+icon(i,20)+'</span><span>'+esc(label)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+icon('right',17),'item')
 function home(){
 const a=starts(),g=gaps(a).slice(-12),d=forecast()[0],end=d+(duration-1)*day,n=(d-today)/day
-return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距预计经期还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')+'<p class="preview-note">示例数据 · 刷新后重置</p>'
+return '<section class="hero">'+art+'<div class="overline">下次预计经期</div>'+(d?'<div class="range '+(month(d)!==month(end)||month(d)>=10&&date(d)>=10?'long':'')+'">'+month(d)+'<span>月</span>'+date(d)+(end===d?'':'–'+(month(d)!==month(end)?month(end)+'<span>月</span>':'')+date(end))+'<span>日</span></div>':'<div class="empty">'+(a.length?'等待更多记录':'从今天开始')+'</div>')+'<div class="count">'+(d?(n<0?'预计日期已过':'距离下次月经还有')+' <strong>'+Math.abs(n)+'</strong> 天':'记录首日后，逐步了解自己的节奏')+'</div></section><section class="metrics"><div class="metric"><small>'+icon('calendar',17)+'上次开始</small><b>'+(a.length?md(a.at(-1).d):'尚未记录')+'</b></div>'+btn('avg','<small>'+icon('cycle',17)+'平均周期'+icon('info',15)+'</small><b>'+(g.length>=3?avg(g)+' 天':'积累中')+'</b>','metric','平均周期计算规则')+'</section>'+cta('add','记录月经','plus')+'<p class="preview-note">示例数据 · 刷新后重置</p>'
 }
 function calendar(){
 const periods=starts(),pred=forecast(),legend='<div class="legend">'+['经期首日','经期','预计首日','预计经期'].map((s,i)=>'<span><i class="'+['actual start','actual','expected first','expected'][i]+'"></i>'+s+'</span>').join('')+'</div>'
@@ -112,7 +118,7 @@ return html+'</div>'
 }
 let html='<div class="tabs">'+['月历','年历','未来六个月'].map((s,i)=>btn('view:'+i,s,view===i?'active':'')).join('')+'</div>'
 const move='<div class="between">'+ib('prev','left',view?'上一年':'上个月')+btn('choose',year(cursor)+'年'+(view?'':month(cursor)+'月')+icon('down',16),'month')+ib('next','right',view?'下一年':'下个月')+'</div>'
-if(view)return html+(view===1?move+(year(cursor)!==year(today)?btn('today','回到本年','text'):''):'')+legend+'<div class="mini">'+Array.from({length:view===1?12:6},(_,i)=>{
+if(view)return '<div class="calendar-top">'+html+(view===1?move+(year(cursor)!==year(today)?btn('today','回到本年','text'):''):'')+legend+'</div><div class="mini">'+Array.from({length:view===1?12:6},(_,i)=>{
 const m=view===1?Date.UTC(year(cursor),i):shift(first(today),i)
 return btn('day:'+m,'<b>'+(view===2?year(m)+'年':'')+month(m)+'月</b>'+grid(m,true),'panel')
 }).join('')+'</div>'
@@ -211,6 +217,7 @@ function summary(){
 const a=subset(),g=gaps(starts().filter(e=>a.includes(e)))
 sheet('就医摘要预览','<p>近 '+months+' 个月 · '+a.length+' 条历史记录</p><p class="sub">'+iso(shift(today,-months))+' 至 '+iso(today)+'</p><label><input type="checkbox" id="notes"> 包含原文备注</label>'+cta('print','导出 PDF','file'))
 }
+const maxDuration=180
 let draft='', importDays=duration
 function paste(text='',message=''){
   draft=text
@@ -237,7 +244,7 @@ function importRows(text,restore=false){
   const count=added.length, pending=added.filter(e=>e.kind==='待确认').length
   const detail=added.map(e=>'<li><div class="between"><b>'+iso(e.d)+'</b><span class="'+(e.kind==='待确认'?'danger':'')+'">'+e.kind+'</span></div>'+
     (e.note?'<small>'+esc(e.note)+'</small>':'')+'</li>').join('')
-  const days=Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===importDays?'selected':'')+'>'+(i+1)+' 天</option>').join('')
+  const days=Array.from({length:maxDuration},(_,i)=>'<option value="'+(i+1)+'" '+(i+1===importDays?'selected':'')+'>'+(i+1)+' 天</option>').join('')
   sheet(restore?'恢复备份':'导入预览 · 新增 '+count+' 条',
     (restore?'<p>将用 '+count+' 条记录替换当前全部示例记录。</p>':
       '<p>跳过重复 '+(parsed.rows.length-count)+' 条　待确认 '+pending+' 条</p>'+
@@ -296,7 +303,7 @@ case 'details':sheet(arg,'<div class="copy">'+(subset(arg).map(e=>iso(e.d)+'　'
 case 'avg':{
 const g=gaps(starts()).slice(-12)
 sheet('平均周期','<p class="copy">周期是相邻两次月经首日之间的天数。最多使用最近 12 个有效间隔，已标记漏记的间隔不计入。\n\n'+(g.length<3?'至少记录 3 个有效周期间隔后显示平均周期。':'最近 '+g.length+' 个有效间隔（天）\n'+g.join('、')+'\n平均 '+avg(g)+' 天。')+'\n\n未来经期预测使用近期周期的中位数，可能与平均周期不同。</p>'+btn('close','知道了','primary'));break}
-case 'duration':sheet('默认经期天数','<label>无结束日记录时使用，范围 1–30 天<input type="number" min="1" max="30" required value="'+duration+'"></label>'+btn('applyDuration','保存','primary'));break
+case 'duration':sheet('默认经期天数','<label>无结束日记录时使用，范围 1–'+maxDuration+' 天<input type="number" min="1" max="'+maxDuration+'" step="1" required value="'+duration+'"></label>'+btn('applyDuration','保存','primary'));break
 case 'applyDuration':if($('input').reportValidity()){duration=Number($('input').value);finish('已更新默认经期天数')}break
 case 'clear':sheet('清除本机记录？','<p class="copy">仅清除本次预览的 '+entries.length+' 条记录。</p>'+btn('clearOk','清除预览记录','primary')+btn('settings','取消','text'));break
 case 'clearOk':entries=[];finish('已清除示例记录');break
