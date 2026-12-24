@@ -12,11 +12,21 @@ Android 可直接安装浏览器提供的 PWA，无需未知来源权限。另�
 
 ## 部署
 
-使用 Node 22.13 或更高版本。仓库根目录运行 `sh pwa/check.sh` 和 `node pwa/test.mjs`。本地静态预览可用 `python3 -m http.server 8767 --directory dist --bind 127.0.0.1`，在线服务需要 Cloudflare 绑定。
+使用 Node 22.19 或更高版本。仓库根目录运行 `sh pwa/check.sh` 和 `node pwa/test.mjs`。本地静态预览可用 `python3 -m http.server 8767 --directory dist --bind 127.0.0.1`，在线服务需要 Cloudflare 绑定。
 
-Cloudflare Pages 连接 GitHub 的 PWA 分支，根目录为仓库根目录，构建命令 `sh pwa/check.sh`，输出目录 `dist`，生产自动部署开启，关闭预览分支部署。仅在免费账户上部署。无自定义域名或付费服务。构建或服务配额用尽时可能暂时不可用。
+正式地址为 [经期一记](https://periodtracker-6c2.pages.dev)。当前使用 Cloudflare Pages Direct Upload，项目名 periodtracker，生产分支 PWA。原生 Git 集成未启用。D1 数据库 periodtracker 在生产环境绑定为 DB，表结构见 pwa/schema.sql。请勿在预览环境绑定生产数据库。
 
-生产环境创建 D1，执行 pwa/schema.sql，绑定到 Pages Functions 为 DB 后重新部署。禁止预览环境绑定生产数据库。pwa/cron.mjs 为独立定时 Worker，绑定同一数据库为 DB，设置 SITE 为正式 HTTPS 首页，Cron 为 `*/5 * * * *`。使用 `node pwa/worker-config.mjs <D1数据库ID> <https://项目.pages.dev>` 生成忽略的本地配置，然后 `npx wrangler deploy --config pwa/worker.local.json`。不需要开放 Worker HTTP 地址。修改定时任务后需单独部署 Worker。
+### 更新
+
+- 本机已登录 Wrangler 时，在仓库根目录运行下列命令发布网页与 Pages Functions。
+
+```sh
+sh pwa/check.sh && node pwa/test.mjs &&
+npx wrangler@4.177.0 pages deploy dist --project-name periodtracker --branch PWA
+```
+
+- GitHub Actions 自动部署使用仓库变量 CLOUDFLARE_ACCOUNT_ID 和 Actions 密钥 CLOUDFLARE_API_TOKEN。令牌仅需此账户的 Cloudflare Pages 编辑权限。请勿将令牌提交到仓库。配置完成后可在 Actions → Publish PWA → Run workflow 手动验证。后续向 PWA 分支推送网页、图标、函数或测试改动时自动检测和发布。仅使用免费额度，请勿开启付费超额使用。
+- 定时 Worker periodtracker-reminders 每五分钟检查通知队列，无对外 HTTP 入口。修改调度逻辑后需要单独部署，避免向自动部署令牌授予 Workers 管理权限。运行 `node pwa/worker-config.mjs <D1数据库ID> https://periodtracker-6c2.pages.dev` 生成不入库的配置，再运行 `npx wrangler@4.177.0 deploy --config pwa/worker.local.json`。
 
 ## 隐私与在线服务
 
