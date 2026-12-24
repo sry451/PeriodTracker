@@ -48,3 +48,5 @@ write('dist/sw.js',read('pwa/sw.js','utf8').replace('__VERSION__',hash.digest('h
 copy('pwa/headers','dist/_headers')
 write('dist/_routes.json',JSON.stringify({version:1,include:['/api/*'],exclude:[]}))
 console.log('Published assets:',files.join(', '),'sw.js')
+// Do not precache the guide or APK when installing the journal.
+await import('./download.mjs')

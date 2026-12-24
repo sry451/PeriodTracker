@@ -6,3 +6,7 @@
   X-Frame-Options: DENY
   X-Robots-Tag: noindex
   Cache-Control: no-cache
+
+/download/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment

@@ -2,6 +2,12 @@
 
 在独立的 PWA 分支构建网页版。原安卓工程和 APK 打包脚本不依赖此构建。构建仅复制指定的前端文件及两个图标，不发布仓库根目录、测试、个人记录或密钥。
 
+## 下载与安装
+
+[手机下载引导页](https://periodtracker-6c2.pages.dev/download/) · [分享二维码](https://periodtracker-6c2.pages.dev/download/qr.png)
+
+构建时从本地打包目录或固定版本的 GitHub Release 获取 APK，并核对 SHA-256。用户直接从 Pages 下载，无需访问 GitHub。新 APK 发布后同步更新 `pwa/download.mjs` 的版本与校验值。独立目录 `dist/download/` 可单独托管，iPhone 入口和二维码仍指向正式站点。
+
 ## 使用
 
 iPhone 在 Safari 中打开正式 HTTPS 地址，轻点分享 → 添加到主屏幕 → 作为网页 App 打开。首次联网启动，待缓存完成后可离线使用。浏览器与主屏幕 App 的数据可能分开，建议先安装再导入。更新后关闭所有旧窗口，再联网打开。

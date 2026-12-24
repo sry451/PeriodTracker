@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8f6">
+<meta name="description" content="经期一记官方下载页。安卓直接下载 APK，iPhone 用 Safari 添加到主屏幕。">
+<title>经期一记 · 下载与安装</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<main>
+  <div class="intro">
+    <header>
+      <h1>经期一记</h1>
+      <p>记录经期，了解自己的节奏</p>
+      <div class="scene" aria-hidden="true">__ART__</div>
+    </header>
+    <div class="scan"><img width="128" height="128" src="qr.png" alt="下载页二维码"><div><strong>手机扫码安装</strong><p>安卓和 iPhone 均可使用</p></div></div>
+  </div>
+  <section aria-label="下载与安装">
+    <div id="tip" hidden></div>
+    <input type="radio" id="android" name="platform" checked>
+    <input type="radio" id="ios" name="platform">
+    <div class="switch">
+      <label for="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 17a10 10 0 0 1 20 0Z"/><path d="M7 9 4.5 5M17 9l2.5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><g fill="white"><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></g></svg>安卓</label>
+      <label for="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></g></svg>iPhone</label>
+    </div>
+    <div class="panel android">
+      <a class="cta" href="__FILE__" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>下载安卓安装包</a>
+      <p class="meta">v__VERSION__　·　__SIZE__ KB　·　Android 7.0 及以上</p>
+      <h2>安装步骤</h2>
+      <ol>
+        <li>点击上方按钮，下载完成后打开 <b>APK 文件</b>。</li>
+        <li>若提示<b>「允许安装未知来源应用」</b>，请核对文件来源，仅为当前浏览器或文件管理器临时开启权限。</li>
+        <li>点击<b>「安装」</b>，安装后关闭刚才开启的权限。更新前请先导出备份，保留旧版直接覆盖安装。</li>
+      </ol>
+      <details><summary>下载遇到问题？</summary><p>请用手机自带浏览器重新打开本页。仍无法下载时，可尝试<a href="__RELEASE__">备用下载</a>，或<a href="__SITE__">直接使用网页版</a>。</p><p>此版本沿用项目调试签名。若出现签名冲突，请先保留原应用和记录。</p><p>文件校验值（SHA-256）</p><code>__SHA__</code></details>
+    </div>
+    <div class="panel ios">
+      <a class="cta" href="__SITE__">打开经期一记<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <p class="meta">Safari 网页版　·　无需 App Store</p>
+      <h2>添加到主屏幕</h2>
+      <ol>
+        <li>用 <b>Safari</b> 打开本页，点击上方按钮进入<b>「经期一记」首页</b>。</li>
+        <li>在应用首页轻点<svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg><b>「分享」</b>，向下滑动，选择<b>「添加到主屏幕」</b>。</li>
+        <li>如果看到「作为网页 App 打开」，请开启它。点击<b>「添加」</b>，首次从主屏幕打开时保持联网。</li>
+      </ol>
+      <details><summary>找不到「添加到主屏幕」？</summary><p>请确认在 Safari 的应用首页操作。滑到分享菜单底部，轻点「编辑操作」添加此选项。建议先安装再录入，已有记录请先导出备份。</p></details>
+    </div>
+    <footer><button hidden id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8q0 2 2 2"/></svg>复制下载页链接</button><a href="qr.png" download="经期一记-下载二维码.png">保存二维码</a></footer>
+    <div id="result" role="status"></div>
+  </section>
+</main>
+</body>
+</html>
